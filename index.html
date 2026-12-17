@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Viene Viene Digital</title>
-<meta name="claude:search" content="App para negocios de viene-viene y cuidacoches: el empleado toca el tipo de vehículo, escribe el modelo y guarda; el dueño ve en vivo el total de la jornada, lo que generó cada empleado y cada registro, con sonido de monedas por servicio y caja registradora al recibir el dinero. Incluye licencias diarias por empleado, catálogo de precios editable, alta de empleados por nombre con PIN del dueño, cancelación de registros con motivo, corte por empleado contando billetes e histórico por jornada. Botones grandes en verde, pensada para el celular, como un punto de venta.">
+<meta name="claude:search" content="App para negocios de viene-viene y cuidacoches: cada empleado entra con su enlace y PIN y registra el tipo de vehículo y el modelo; el dueño ve en vivo en su celular el total de la jornada, lo que generó cada empleado y cada registro, con sonido de monedas por servicio y caja registradora al recibir el dinero. Incluye licencias diarias por empleado, catálogo de precios, cancelación de registros con motivo, corte por empleado e histórico por jornada, más un panel para C.E.O_DATA. Botones grandes en verde, pensada para el celular.">
+<meta name="theme-color" content="#11804a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f8f3,#0d1912);--card:light-dark(#fff,#15261c);--ink:light-dark(#13261a,#e9f3ec);--soft:light-dark(#4e6355,#a9bfb0);--g:#11804a;--gd:light-dark(#0b5a33,#1d9a5c);--line:light-dark(#d5e3d9,#284034);--chip:light-dark(#e6f0e9,#1e3328);--amb:#f2b705;--ambg:light-dark(#fff4cc,#3a3000);--ambi:light-dark(#4a3a00,#ffe27a);--red:light-dark(#9a1f18,#ff8a80);--redg:light-dark(#fbedec,#3a1513);--okg:light-dark(#ddf3e5,#183a26)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:16px}
+body.withnav{padding-bottom:84px}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;background:var(--chip)}
+button,.btn{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 input{width:100%;font-size:18px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:48px}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
 header{background:var(--g);color:#fff;padding:12px 16px 14px}
 header .in,main{max-width:640px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;flex-direction:column;line-height:1.05}.brand b{font-size:19px;font-weight:800}.brand small{font-size:13px;opacity:.9}
-.seg{display:flex;background:rgba(0,0,0,.2);border-radius:12px;padding:3px;gap:3px}
-.seg button{background:none;color:#fff;min-height:40px;padding:0 12px;font-size:15px}
-.seg button[aria-pressed=true]{background:#fff;color:#0b5a33}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px}
 .hrow h1{margin:0;font-size:28px;line-height:1.05;font-weight:800}.hrow p{margin:2px 0 0;font-size:15px}
-.hb{background:rgba(255,255,255,.2);color:#fff;width:48px;padding:0;display:grid;place-items:center}
+.hb{background:rgba(255,255,255,.2);color:#fff;min-width:48px;padding:0 10px}
 main{padding:14px;display:grid;gap:12px}
 section,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 h2{margin:0 0 6px;font-size:20px;line-height:1.2}
@@ -44,6 +43,7 @@ h2{margin:0 0 6px;font-size:20px;line-height:1.2}
 .amt{font-size:21px;font-weight:800;white-space:nowrap}
 .alert{background:var(--ambg);border:2px solid var(--amb);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:center;color:var(--ambi)}
 .alert b{color:var(--ink);font-size:18px;display:block}
+.err{background:var(--redg);border:2px solid var(--red);border-radius:16px;padding:10px 14px;color:var(--red);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{height:112px;border:2px solid var(--line);background:var(--card);border-radius:18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px 14px;text-align:start;color:var(--g)}
 .tile b{font-size:20px;color:var(--ink);line-height:1.1;display:block}.tile span{font-size:16px;color:var(--soft)}
@@ -59,7 +59,7 @@ h2{margin:0 0 6px;font-size:20px;line-height:1.2}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opts button{border:2px solid var(--line);background:var(--card)}.opts button[aria-pressed=true]{border-color:var(--g);background:var(--okg)}
 .qty{display:flex;align-items:center;gap:8px}.qty button{width:52px;height:52px;font-size:28px;padding:0}.qty b{width:40px;text-align:center;font-size:28px}
-.pri{background:var(--gd);color:#fff}.dan{background:var(--redg);color:var(--red)}
+.pri{background:var(--gd);color:#fff}.dan{background:var(--redg);color:var(--red)}.wa{background:#1f9d55;color:#fff}
 .diff{border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-top:8px;background:var(--okg);color:var(--gd)}
 .diff b{font-size:26px}.diff.bad{background:var(--redg);color:var(--red)}
 .reg{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -68,36 +68,34 @@ h2{margin:0 0 6px;font-size:20px;line-height:1.2}
 .hist{width:100%;background:none;border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:start;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:500}
 .hist.sel{background:var(--chip)}.hist i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--g)}
 .dayrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tools button{flex:1 1 140px}
-nav[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tools>*{flex:1 1 140px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center}
+nav[hidden]{display:none}
 nav div{display:flex;justify-content:space-around;width:100%;max-width:640px}
-nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:0;font-size:13px;color:var(--soft);min-height:68px;flex:1;border-radius:0;position:relative}
+nav button{background:none;flex-direction:column;gap:0;font-size:13px;color:var(--soft);min-height:68px;flex:1;border-radius:0;position:relative}
 nav button[aria-current=page]{color:var(--g)}
 nav em{position:absolute;top:6px;right:calc(50% - 22px);background:var(--amb);color:#13261a;font-style:normal;font-size:11px;border-radius:9px;padding:0 5px;line-height:17px}
 dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(94vw,440px);max-height:88vh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog label{display:block;font-weight:700;margin:10px 0 4px}
 .ck{display:flex;align-items:center;gap:10px;font-weight:600;margin:10px 0}.ck input{width:24px;min-height:24px;height:24px}
 .den{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.den div{background:var(--chip);border-radius:12px;padding:6px 8px}.den label{margin:0;font-size:16px}
+.den div{background:var(--chip);border-radius:12px;padding:6px 8px}.den label{font-size:16px;font-weight:700}
+.code{font-size:26px;font-weight:800;letter-spacing:2px;word-break:break-all}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
 .toast.on{opacity:1}.toast.bad{background:#9a1f18}
-.demo{border:2px dashed var(--amb)}
 .empty{color:var(--soft);text-align:center;padding:12px}
+.viewas{background:var(--amb);color:#13261a;text-align:center;font-weight:700;padding:6px 12px;font-size:15px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
+<div class="viewas" id="viewas" hidden></div>
 <header><div class="in">
-  <div class="top">
-    <div class="brand"><b>Viene Viene Digital</b><small>by C.E.O_DATA</small></div>
-    <div class="seg" role="group" aria-label="Ver como"><button id="mOwn" aria-pressed="true">Dueño</button><button id="mEmp" aria-pressed="false">Empleado</button></div>
-  </div>
+  <div class="top"><div class="brand"><b>Viene Viene Digital</b><small>by C.E.O_DATA</small></div><div id="hr"></div></div>
   <div class="hrow" id="hrow"></div>
 </div></header>
 <main id="app"><section><h2>Cargando…</h2></section></main>
-<nav id="nav"><div>
+<nav id="nav" hidden><div>
   <button data-tab="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tablero</button>
   <button data-tab="lic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10"/></svg>Licencias<em id="navP" hidden></em></button>
   <button data-tab="cat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Catálogo</button>
@@ -105,318 +103,429 @@ dialog label{display:block;font-weight:700;margin:10px 0 4px}
 </div></nav>
 <dialog id="dlg"><div id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-const K='vvd-demo-v1',KM='vvd-demo-me',PRICE=49,BIZ=499,CEO='4927';
+/* ======== configuración del servidor ======== */
+const SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
+const PRICE=49,BIZ=499,TZ='America/Mexico_City',KT='vvd-tok',KQ='vvd-q';
+/* ======== utilidades ======== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+(Math.round((n||0)*100)/100).toLocaleString('es-MX',{maximumFractionDigits:2});
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('es-MX',{maximumFractionDigits:2});
 const pad=n=>String(n).padStart(2,'0');
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const jOf=ts=>{const d=new Date(ts);if(d.getHours()<6)d.setDate(d.getDate()-1);return dk(d)};
+const mx=t=>new Date(new Date(t).toLocaleString('en-US',{timeZone:TZ}));
+const jOf=t=>{const d=mx(t);d.setHours(d.getHours()-6);return dk(d)};
+const today=()=>jOf(Date.now());
 const addD=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
-const jStart=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,11).getTime()};
 const dname=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};
-const hm=ts=>new Date(ts).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
-const ago=ts=>{const s=Math.max(0,Math.round((Date.now()-ts)/1000));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':'a las '+hm(ts)};
-const inHours=()=>{const h=new Date().getHours();return h>=11||h<6};
-const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const code=()=>'VV-'+Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const hm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit',timeZone:TZ});
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?'hace '+s+' s':s<3600?'hace '+Math.round(s/60)+' min':'a las '+hm(t)};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+function toast(m,bad){const t=$('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='toast',2600)}
+const netErr=e=>!navigator.onLine||/fetch|network|load failed|timeout/i.test((e&&(e.message||e))||'');
+const emsg=e=>{const m=(e&&e.message)||String(e||'');return /Invalid login/i.test(m)?'Correo o contraseña incorrectos':/already registered/i.test(m)?'Ese correo ya tiene cuenta: toca Entrar':/Password should/i.test(m)?'La contraseña debe tener al menos 6 caracteres':/rate limit/i.test(m)?'Demasiados intentos, espera un minuto':netErr(e)?'Sin conexión. Revisa tu internet.':m};
 const IC={
  moto:'<svg width="40" height="28" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="20" r="6"/><circle cx="32" cy="20" r="6"/><path d="M8 20l8-10h8l8 10M16 10l-3-5h-4M24 10h5"/></svg>',
  auto:'<svg width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6l5-8h20l7 8h4v6h-4M10 20h18M4 14h36"/><circle cx="9" cy="21" r="4"/><circle cx="32" cy="21" r="4"/></svg>',
  cam:'<svg width="46" height="28" viewBox="0 0 46 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8h22v13M25 11h9l7 7v3h-4M14 21h17M3 21h4"/><circle cx="10" cy="22" r="4"/><circle cx="34" cy="22" r="4"/></svg>',
  carga:'<svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l14-6 14 6v14l-14 6-14-6zM3 9l14 6 14-6M17 15v14"/></svg>',
  gen:'<svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15L15 3h12v12L15 27z"/><circle cx="21" cy="9" r="2.5"/></svg>'};
-const DEF=()=>({v:1,biz:'Mi negocio',cat:[{id:'moto',n:'Motocicleta',p:20,m:true,on:true,ic:'moto'},{id:'auto',n:'Automóvil',p:50,m:true,on:true,ic:'auto'},{id:'cam',n:'Camioneta',p:70,m:true,on:true,ic:'cam'},{id:'carga',n:'Carga',p:null,m:false,on:true,ic:'carga'}],emps:[],recs:[],lic:{},reqs:[],liq:{},cfg:{snd:true,any:false}});
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.v===1&&Array.isArray(s.recs))return s}catch(e){}return DEF()};
-let st=load();
-const store=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){toast('No se pudo guardar en este teléfono',1)}};
-let me=null;try{me=localStorage.getItem(KM)}catch(e){}
-const H=window.claude&&window.claude.hot;
-let ui={mode:'own',tab:'tab',det:null,sel:jOf(Date.now()),cap:{c:null,mo:''}};
-let live=null,liveNew=false,undoT=null;
-
-/* ---------- sonidos originales generados en el teléfono ---------- */
-let A=null;
+/* ======== sonidos originales generados en el teléfono ======== */
+let A=null,SND=ls.get('vvd-snd')!=='0';
 const ac=()=>{if(!A){try{A=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(A.state==='suspended')A.resume();return A};
 addEventListener('pointerdown',()=>ac(),{once:true});
 function tone(f,t0,d,type,vol){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,a.currentTime+t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+0.05)}
-function coin(){if(!st.cfg.snd)return;tone(1568,0,.12,'triangle',.35);tone(2093,.09,.45,'triangle',.3);tone(4186,.09,.25,'sine',.06)}
-function register(){if(!st.cfg.snd)return;const a=ac();if(!a)return;const n=a.createBuffer(1,a.sampleRate*.12,a.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=n;f.type='bandpass';f.frequency.value=1800;g.gain.value=.5;s.connect(f).connect(g).connect(a.destination);s.start();tone(2637,.1,.9,'sine',.25);tone(3136,.1,.9,'sine',.18);tone(3951,.13,.7,'sine',.1)}
+function coin(){if(!SND)return;tone(1568,0,.12,'triangle',.35);tone(2093,.09,.45,'triangle',.3);tone(4186,.09,.25,'sine',.06)}
+function register(){if(!SND)return;const a=ac();if(!a)return;const n=a.createBuffer(1,a.sampleRate*.12,a.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=n;f.type='bandpass';f.frequency.value=1800;g.gain.value=.5;s.connect(f).connect(g).connect(a.destination);s.start();tone(2637,.1,.9,'sine',.25);tone(3136,.1,.9,'sine',.18);tone(3951,.13,.7,'sine',.1)}
+/* ======== servidor ======== */
+let sb=null;
+try{if(window.supabase&&!SB_URL.startsWith('__'))sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
+const rpc=async(fn,args)=>{const{data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data};
+const q=async p=>{const{data,error}=await p;if(error)throw error;return data};
+let MODE=null;
+const app=h=>{$('app').innerHTML=h};
+function head(h,right){$('hrow').innerHTML=h;$('hr').innerHTML=right||''}
+function showNav(on){$('nav').hidden=!on;document.body.classList.toggle('withnav',on)}
 
-/* ---------- datos ---------- */
-const lic=j=>st.lic[j]||{q:0,u:[]};
-const act=j=>st.recs.filter(r=>r.j===j&&!r.x&&!r.u);
-const emp=id=>st.emps.find(e=>e.id===id);
-const ename=id=>(emp(id)||{}).n||'Empleado';
-const sum=a=>a.reduce((s,r)=>s+(r.p||0),0);
-const pend=()=>st.reqs.filter(r=>r.st==='p');
-const liqOf=(j,e)=>(st.liq[j]||{})[e];
-function toast(m,bad){const t=$('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='toast',2200)}
-const snap=()=>({mode:ui.mode,tab:ui.tab,det:ui.det,sel:ui.sel,cap:ui.cap});
+/* ================= EMPLEADO ================= */
+const E={tok:ls.get(KT),s:null,cap:{c:null,mo:''},last:null,code:null,timer:null};
+const Q={get:()=>{try{return JSON.parse(ls.get(KQ))||[]}catch(e){return[]}},set:a=>ls.set(KQ,JSON.stringify(a))};
+async function empStart(){
+ MODE='emp';showNav(false);
+ if(!E.tok)return empClaimView();
+ try{E.s=await rpc('emp_session',{p_token:E.tok});ls.set('vvd-s',JSON.stringify(E.s))}
+ catch(e){if(/SESION/.test(e.message)){empLogout('Tu acceso cambió. Pide al dueño un enlace nuevo.');return}try{E.s=JSON.parse(ls.get('vvd-s'))}catch(x){}if(!E.s){app(`<section class="err">${esc(emsg(e))}</section><button class="go" data-a="reload">Reintentar</button>`);return}}
+ empView();flush();
+}
+function empLogout(msg){ls.del(KT);ls.del('vvd-s');E.tok=null;E.s=null;empClaimView(msg)}
+function empClaimView(msg){
+ head(`<div><h1>${E.code?'Bienvenido':'Captura de servicios'}</h1><p>Acceso para empleados</p></div>`);
+ if(!E.code){app(`${msg?`<div class="err">${esc(msg)}</div>`:''}<section><h2>Necesitas tu enlace</h2><p>Pídele al dueño del negocio que te mande tu enlace por WhatsApp y ábrelo en este teléfono.</p></section><section><h2>¿Eres el dueño o C.E.O_DATA?</h2><button class="go" style="font-size:20px;min-height:56px" data-a="toOwner">Entrar con correo</button></section>`);return}
+ app(`${msg?`<div class="err">${esc(msg)}</div>`:''}<section><h2>Escribe tu PIN</h2><p class="note" style="font-size:16px">Si es tu primera vez, inventa un PIN de 4 números y recuérdalo. Con él vuelves a entrar.</p>
+ <label class="f" for="pin">PIN de 4 números</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:30px;letter-spacing:10px">
+ <button class="go" style="margin-top:12px" data-a="claim">Entrar</button></section>`);setTimeout(()=>$('pin')&&$('pin').focus(),50);
+}
+async function empClaim(){
+ const p=$('pin').value.trim();if(!/^\d{4}$/.test(p)){toast('El PIN debe tener 4 números',1);return}
+ try{const r=await rpc('emp_claim',{p_code:E.code,p_pin:p});E.tok=r.token;ls.set(KT,r.token);E.code=null;history.replaceState(null,'',location.pathname+location.search);toast('Hola, '+r.name);empStart()}
+ catch(e){toast(emsg(e),1);$('pin').value=''}
+}
+function canSave(){const c=E.s&&E.s.catalog.find(x=>x.id===E.cap.c);return !!c&&(!c.needs_model||E.cap.mo.trim().length>=2)}
+function empView(){
+ const s=E.s,qn=Q.get().length;
+ head(`<div><h1>Hola, ${esc(s.name)}</h1><p>${esc(s.biz)} · ${s.open?'jornada abierta hasta las 6:00 am':'fuera de horario, abre 11:00 am'}</p></div>`,
+  `<button class="hb" data-a="empOut" aria-label="Salir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>`);
+ const C=s.catalog,sel=C.find(c=>c.id===E.cap.c),chips=(s.models&&s.models.length?s.models:['Versa','Jetta','Aveo','Frontier','Italika','Tsuru']).slice(0,6);
+ const warn=s.status!=='active'?'Servicio suspendido. Habla con el dueño.':!s.active?'Tu acceso está desactivado. Habla con el dueño.':!s.open?'Fuera de horario: la jornada es de 11:00 am a 6:00 am.':!s.license?'Sin licencia para hoy. Avisa al dueño.':'';
+ app(`${warn?`<div class="err">${esc(warn)}</div>`:''}${qn?`<div class="alert"><div><b>${qn} pendiente${qn>1?'s':''} de enviar</b>Sin señal: se enviarán solos cuando vuelva el internet.</div></div>`:''}
+ <div style="font-size:18px;font-weight:700">1. ¿Qué servicio fue?</div>
+ <div class="tiles">${C.map(c=>`<button class="tile" data-c="${esc(c.id)}" aria-pressed="${E.cap.c===c.id}">${IC[c.icon]||IC.gen}<span><b>${esc(c.name)}</b><span>${c.price==null?'Precio por definir':money(c.price)}</span></span></button>`).join('')}</div>
+ ${sel&&!sel.needs_model?'':`<label for="modelo" style="font-size:18px;font-weight:700">2. Modelo del vehículo</label>
+ <div><input id="modelo" value="${esc(E.cap.mo)}" placeholder="Versa, Jetta, Frontier…" maxlength="30" autocomplete="off" style="font-size:24px;font-weight:700;min-height:58px;border-color:${E.cap.mo?'var(--g)':'var(--line)'}">
+ <div class="chips">${chips.map(m=>`<button data-mo="${esc(m)}">${esc(m)}</button>`).join('')}</div></div>`}
+ <button class="go" id="save" ${canSave()?'':'disabled'}>${sel&&!sel.needs_model?'2':'3'}. Guardar</button><div id="lastBox"></div>`);
+ drawLast();
+}
+function drawLast(){
+ const b=$('lastBox');if(!b)return;clearInterval(E.timer);const L=E.last;
+ const tick=()=>{if(!L){b.innerHTML='';return}const left=L.rid?120-Math.floor((Date.now()-L.at)/1000):0;
+  const st=L.st==='ok'?'se guardó con tu nombre':L.st==='err'?'<b style="color:#ff8a80">No se guardó: '+esc(L.msg)+'</b>':'enviando…';
+  b.innerHTML=`<div class="last"><span style="line-height:1.2"><b style="display:block">${esc(L.label)}${L.st==='ok'?' registrado':''}</b><span style="font-size:14px;opacity:.85">${hm(L.ts)} · ${st}</span></span>${L.st==='ok'&&left>0?`<button data-a="undo">Deshacer ${Math.floor(left/60)}:${pad(left%60)}</button>`:''}</div>`};
+ tick();E.timer=setInterval(tick,1000);
+}
+function empSave(){
+ if(!canSave())return;const c=E.s.catalog.find(x=>x.id===E.cap.c);
+ const it={client:uuid(),cat:c.id,mo:c.needs_model?E.cap.mo.trim():'',ts:new Date().toISOString(),label:c.name+(c.needs_model?' '+E.cap.mo.trim():'')};
+ Q.set([...Q.get(),it]);E.last={client:it.client,label:it.label,ts:it.ts,st:'send'};E.cap={c:null,mo:''};
+ try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+ empView();flush();
+}
+let flushing=false;
+async function flush(){
+ if(flushing||!E.tok)return;flushing=true;
+ try{for(const it of Q.get()){
+  try{const r=await rpc('emp_capture',{p_token:E.tok,p_cat:it.cat,p_model:it.mo,p_client:it.client,p_ts:it.ts});
+   Q.set(Q.get().filter(x=>x.client!==it.client));if(E.last&&E.last.client===it.client){E.last.st='ok';E.last.rid=r.id;E.last.at=Date.now()}}
+  catch(e){if(netErr(e))break;if(/SESION/.test(e.message)){empLogout('Tu acceso cambió. Pide al dueño un enlace nuevo.');return}
+   Q.set(Q.get().filter(x=>x.client!==it.client));if(E.last&&E.last.client===it.client){E.last.st='err';E.last.msg=emsg(e)}toast(emsg(e),1)}
+ }}finally{flushing=false}
+ if(MODE==='emp'&&E.s&&!document.activeElement?.matches('#modelo'))empView();else drawLast();
+}
+setInterval(()=>{if(MODE==='emp'&&Q.get().length)flush()},15000);
+addEventListener('online',()=>{if(MODE==='emp')flush()});
+setInterval(async()=>{if(MODE!=='emp'||!E.tok)return;try{E.s=await rpc('emp_session',{p_token:E.tok});ls.set('vvd-s',JSON.stringify(E.s));if(!document.activeElement?.matches('#modelo'))empView()}catch(e){if(/SESION/.test(e.message))empLogout('Tu acceso cambió. Pide al dueño un enlace nuevo.')}},60000);
 
-/* ---------- cabecera ---------- */
-function drawHead(){
- $('mOwn').setAttribute('aria-pressed',ui.mode==='own');$('mEmp').setAttribute('aria-pressed',ui.mode==='emp');
- $('nav').hidden=ui.mode!=='own';document.body.style.paddingBottom=ui.mode==='own'?'84px':'16px';
- document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab===ui.tab&&!ui.det)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- const p=pend().length;$('navP').hidden=!p;$('navP').textContent=p;
- if(ui.mode==='own')$('hrow').innerHTML=`<div><h1>${esc(st.biz)}</h1><p>${ui.sel===jOf(Date.now())?'Jornada de hoy':'Jornada del '+esc(dname(ui.sel))} · 11:00 am – 6:00 am</p></div>
-  <button class="hb" id="snd" aria-label="${st.cfg.snd?'Sonido activado: tocar para silenciar':'Sonido apagado: tocar para activar'}" aria-pressed="${st.cfg.snd}">${st.cfg.snd?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>'}</button>`;
- else{const e=emp(me);$('hrow').innerHTML=`<div><h1>${e&&e.on?'Hola, '+esc(e.n):'Captura de servicios'}</h1><p>${inHours()?'Jornada abierta · hasta las 6:00 am':'Fuera de horario · abre a las 11:00 am'}</p></div>${e&&e.on?'<button class="hb" id="out" aria-label="Cambiar de empleado"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>':''}`}
+/* ================= LOGIN (dueño y C.E.O_DATA) ================= */
+function loginView(msg){
+ MODE='login';showNav(false);$('viewas').hidden=true;
+ head(`<div><h1>Bienvenido</h1><p>Acceso para dueños de negocio</p></div>`);
+ app(`${msg?`<div class="err">${esc(msg)}</div>`:''}<section><h2>Entra con tu correo</h2>
+ <label class="f" for="em">Correo</label><input id="em" type="email" autocomplete="username" inputmode="email">
+ <label class="f" for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="tools"><button class="pri" data-a="login" style="min-height:52px">Entrar</button><button data-a="signup" style="min-height:52px">Crear cuenta</button></div>
+ <p class="note">¿Eres empleado? Abre el enlace que te mandó el dueño.</p></section>`);
+}
+async function doAuth(up){
+ const em=$('em').value.trim(),pw=$('pw').value;if(!em||!pw){toast('Escribe correo y contraseña',1);return}
+ try{const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;
+  if(up&&!r.data.session){toast('Cuenta creada. Ahora toca Entrar.');return}route()}catch(e){toast(emsg(e),1)}
+}
+function claimBizView(msg){
+ MODE='claim';showNav(false);
+ head(`<div><h1>Activa tu negocio</h1><p>Un solo paso</p></div>`,`<button class="hb" data-a="logout">Salir</button>`);
+ app(`${msg?`<div class="err">${esc(msg)}</div>`:''}<section><h2>Escribe tu código de negocio</h2><p class="note" style="font-size:16px">Te lo dio C.E.O_DATA. Empieza con N.</p>
+ <label class="f" for="bc">Código</label><input id="bc" autocomplete="off" style="text-transform:uppercase;font-size:26px;letter-spacing:3px">
+ <button class="go" style="margin-top:12px" data-a="claimBiz">Activar</button></section>`);
 }
 
-/* ---------- DUEÑO: tablero ---------- */
+/* ================= DUEÑO ================= */
+const O={biz:null,adm:false,cat:[],emps:[],reqs:[],lic:{},use:[],recs:[],setl:[],days:[],sel:today(),tab:'tab',det:null,all:false,live:null,seen:new Set(),ch:null,rq:{q:1,d:1,pay:'Efectivo'}};
+async function ownerStart(bizId,adm){
+ MODE='own';O.adm=!!adm;O.det=null;O.tab='tab';O.sel=today();O.seen=new Set();showNav(true);
+ $('viewas').hidden=!adm;
+ app('<section><h2>Cargando tu negocio…</h2></section>');
+ try{await loadBiz(bizId)}catch(e){app(`<section class="err">${esc(emsg(e))}</section><button class="go" data-a="reload">Reintentar</button>`);return}
+ subscribe();ownerRender();
+}
+async function loadBiz(id){
+ const[b,c,e,r]=await Promise.all([q(sb.from('businesses').select('*').eq('id',id).single()),q(sb.from('catalog').select('*').eq('biz_id',id).order('sort')),q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',id).order('created_at')),q(sb.from('requests').select('*').eq('biz_id',id).order('created_at',{ascending:false}).limit(60))]);
+ O.biz=b;O.cat=c;O.emps=e;O.reqs=r;if(O.adm)$('viewas').innerHTML=`Viendo como C.E.O_DATA: ${esc(b.name)} · <button data-a="admBack" style="min-height:32px;background:#13261a;color:#fff">Volver al panel</button>`;
+ await loadDay();
+}
+async function loadDay(){
+ const id=O.biz.id,j=O.sel,t=today();
+ const[recs,use,setl,lic,days]=await Promise.all([q(sb.from('records').select('*').eq('biz_id',id).eq('j',j).order('ts',{ascending:false})),q(sb.from('license_use').select('*').eq('biz_id',id).eq('j',j)),q(sb.from('settlements').select('*').eq('biz_id',id).eq('j',j)),q(sb.from('licenses').select('*').eq('biz_id',id).in('j',[j,t])),rpc('biz_days',{p_biz:id})]);
+ O.recs=recs;O.use=use;O.setl=setl;O.lic={};lic.forEach(l=>O.lic[l.j]=l.qty);O.days=days||[];recs.forEach(r=>O.seen.add(r.id));
+}
+function subscribe(){
+ if(O.ch)sb.removeChannel(O.ch);const id=O.biz.id;
+ O.ch=sb.channel('biz-'+id)
+ .on('postgres_changes',{event:'*',schema:'public',table:'records',filter:'biz_id=eq.'+id},p=>onRec(p))
+ .on('postgres_changes',{event:'*',schema:'public',table:'requests',filter:'biz_id=eq.'+id},async p=>{O.reqs=await q(sb.from('requests').select('*').eq('biz_id',id).order('created_at',{ascending:false}).limit(60));if(p.new&&p.new.status==='approved'&&p.old&&p.old.status!=='approved')toast('C.E.O_DATA activó tus licencias');await loadDay();softRender()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'licenses',filter:'biz_id=eq.'+id},async()=>{await loadDay();softRender()})
+ .on('postgres_changes',{event:'UPDATE',schema:'public',table:'businesses',filter:'id=eq.'+id},()=>route())
+ .subscribe(st=>{if(st==='SUBSCRIBED'&&MODE==='own')refresh()});
+}
+async function refresh(){try{await loadDay();softRender()}catch(e){}}
+async function onRec(p){
+ const r=p.new;if(!r||!r.id)return;
+ if(p.eventType==='INSERT'&&!O.seen.has(r.id)){O.seen.add(r.id);if(r.j===today()&&!r.undone_at){O.live=r;coin()}}
+ if(r.j===O.sel){const i=O.recs.findIndex(x=>x.id===r.id);if(i>=0)O.recs[i]=r;else O.recs.unshift(r);
+  if(!O.use.some(u=>u.emp_id===r.emp_id))O.use=await q(sb.from('license_use').select('*').eq('biz_id',O.biz.id).eq('j',O.sel));}
+ try{O.days=await rpc('biz_days',{p_biz:O.biz.id})}catch(e){}
+ softRender();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MODE==='own')refresh()});
+function softRender(){if(MODE!=='own')return;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&$('app').contains(f))return;ownerRender()}
+const act=()=>O.recs.filter(r=>!r.undone_at&&!r.cancelled_at);
+const sum=a=>a.reduce((s,r)=>s+(+r.price||0),0);
+const ename=id=>(O.emps.find(e=>e.id===id)||{}).name||'Empleado';
+const pend=()=>O.reqs.filter(r=>r.status==='pending');
+const empLink=c=>location.href.split('#')[0]+'#e='+c;
+function ownerHead(){
+ const t=O.sel===today();
+ head(`<div><h1>${esc(O.biz.name)}</h1><p>${t?'Jornada de hoy':'Jornada del '+esc(dname(O.sel))} · 11:00 am – 6:00 am</p></div>`,
+ `<button class="hb" data-a="snd" aria-pressed="${SND}" aria-label="${SND?'Sonido activado: tocar para silenciar':'Sonido apagado: tocar para activar'}">${SND?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>'}</button>`);
+ document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab===O.tab&&!O.det)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const p=pend().length;$('navP').hidden=!p;$('navP').textContent=p;
+}
+function ownerRender(){ownerHead();app(O.det?vDet():O.tab==='lic'?vLic():O.tab==='cat'?vCat():O.tab==='eq'?vEq():vTab())}
 function vTab(){
- const j=ui.sel,R=act(j),tot=sum(R),L=lic(j),today=j===jOf(Date.now());
- const byC={};R.forEach(r=>{(byC[r.c]=byC[r.c]||{n:r.cn,q:0,m:0});byC[r.c].q++;byC[r.c].m+=r.p||0});
- st.cat.forEach(c=>{if(c.on&&!byC[c.id])byC[c.id]={n:c.n,q:0,m:0}});
- const types=Object.values(byC).sort((a,b)=>b.m-a.m||b.q-a.q),mx=Math.max(1,...types.map(t=>t.m));
- const eids=[...new Set([...L.u,...R.map(r=>r.e)])];
- const es=eids.map(id=>{const r=R.filter(x=>x.e===id);return{id,n:ename(id),q:r.length,m:sum(r),last:r.length?Math.max(...r.map(x=>x.ts)):0,l:liqOf(j,id)}}).sort((a,b)=>b.m-a.m);
- const rec=Object.values(st.liq[j]||{}).reduce((s,x)=>s+x.v,0),por=es.filter(e=>!e.l).reduce((s,e)=>s+e.m,0);
- const al=live&&today&&Date.now()-live.ts<600000?`<div class="alert" role="status"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="17" r="14"/><circle cx="17" cy="17" r="9"/><path d="M17 12v10M14.5 14.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4" stroke-linecap="round"/></svg><div><b>+${money(live.p)} · ${esc(live.cn)}${live.mo?' '+esc(live.mo):''}</b><span id="liveAgo">${esc(ename(live.e))} · ${ago(live.ts)}</span></div></div>`:'';
- const days={};st.recs.forEach(r=>{if(r.x||r.u)return;(days[r.j]=days[r.j]||{t:0,n:0});days[r.j].t+=r.p||0;days[r.j].n++});
- const dl=Object.entries(days).sort((a,b)=>b[0].localeCompare(a[0])),dm=Math.max(1,...dl.map(d=>d[1].t));
- const empty=!st.recs.length&&!st.emps.length;
- return `${empty?`<section class="demo"><h2>Bienvenido</h2><p class="note" style="font-size:16px">Para empezar: 1) crea tu PIN en <b>Licencias</b>, 2) agrega a tus empleados en <b>Equipo</b>, 3) solicita sus licencias. Tus empleados capturan en la vista <b>Empleado</b>. O carga datos de ejemplo para ver cómo funciona.</p><div class="tools"><button class="pri" data-a="seed">Cargar datos de ejemplo</button><button data-a="goEq">Agregar empleados</button></div></section>`:''}
+ const j=O.sel,R=act(),tot=sum(R),isT=j===today(),lq=O.lic[j]||0;
+ const byC={};R.forEach(r=>{(byC[r.cat_name]=byC[r.cat_name]||{n:r.cat_name,q:0,m:0});byC[r.cat_name].q++;byC[r.cat_name].m+=+r.price});
+ O.cat.forEach(c=>{if(c.active&&!byC[c.name])byC[c.name]={n:c.name,q:0,m:0}});
+ const types=Object.values(byC).sort((a,b)=>b.m-a.m||b.q-a.q),mxm=Math.max(1,...types.map(t=>t.m));
+ const ids=[...new Set([...O.use.map(u=>u.emp_id),...R.map(r=>r.emp_id)])];
+ const es=ids.map(id=>{const r=R.filter(x=>x.emp_id===id);return{id,n:ename(id),q:r.length,m:sum(r),last:r[0]&&r[0].ts,l:O.setl.find(s=>s.emp_id===id)}}).sort((a,b)=>b.m-a.m);
+ const rec=O.setl.reduce((s,x)=>s+(+x.amount),0),por=es.filter(e=>!e.l).reduce((s,e)=>s+e.m,0);
+ const L=O.live&&isT&&Date.now()-new Date(O.live.ts)<600000?O.live:null;
+ const dm=Math.max(1,...O.days.map(d=>+d.total));
+ return `${!O.emps.length&&!O.adm?`<section style="border:2px dashed var(--amb)"><h2>Para empezar</h2><p class="note" style="font-size:16px">1) Agrega a tus empleados en <b>Equipo</b> y mándales su enlace por WhatsApp. 2) Solicita sus licencias en <b>Licencias</b>. Cuando C.E.O_DATA las active, ya pueden capturar desde su celular.</p><div class="tools"><button class="pri" data-tab="eq">Agregar empleados</button></div></section>`:''}
  <div class="dayrow"><input type="date" id="day" value="${j}" aria-label="Jornada a consultar"><button data-a="hoy">Hoy</button></div>
- ${al}
- <section class="big"><div class="l">${today?'Generado en la jornada':'Generado esa jornada'}</div><div class="n">${money(tot)}</div>
+ ${L?`<div class="alert" role="status"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="17" r="14"/><circle cx="17" cy="17" r="9"/><path d="M17 12v10M14.5 14.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4" stroke-linecap="round"/></svg><div><b>+${money(L.price)} · ${esc(L.cat_name)}${L.model?' '+esc(L.model):''}</b><span id="liveAgo">${esc(L.emp_name)} · ${ago(L.ts)}</span></div></div>`:''}
+ <section class="big"><div class="l">${isT?'Generado en la jornada':'Generado esa jornada'}</div><div class="n">${money(tot)}</div>
   <div style="font-weight:600">${R.length} servicio${R.length===1?'':'s'} · ${es.length} empleado${es.length===1?'':'s'}</div>
   <div class="two"><div><span>Por recibir de empleados</span><b>${money(por)}</b></div><div><span>Dinero ya recibido</span><b>${money(rec)}</b></div></div></section>
- <section><h2>Por tipo de servicio</h2>${types.map(t=>`<div class="row" style="border:0;padding-bottom:4px"><span>${esc(t.n)} · <b>${t.q}</b></span><b>${money(t.m)}</b></div><div class="bar"><i style="width:${t.m/mx*100}%"></i></div>`).join('')}</section>
+ <section><h2>Por tipo de servicio</h2>${types.map(t=>`<div class="row" style="border:0;padding-bottom:4px"><span>${esc(t.n)} · <b>${t.q}</b></span><b>${money(t.m)}</b></div><div class="bar"><i style="width:${t.m/mxm*100}%"></i></div>`).join('')||'<div class="empty">Sin servicios</div>'}</section>
  <section><h2>Equipo</h2><p class="note" style="margin:-4px 0 2px">Toca un nombre para ver su desglose y hacer su corte</p>
   ${es.length?es.map(e=>`<button class="lnk" data-det="${esc(e.id)}"><span><b style="font-size:19px">${esc(e.n)}</b><span class="sub">${e.q} servicio${e.q===1?'':'s'}${e.last?' · último '+ago(e.last):''}${e.l?' · <span class="pill">Liquidado</span>':''}</span></span><span class="amt">${money(e.m)}</span></button>`).join(''):'<div class="empty">Nadie ha trabajado en esta jornada</div>'}</section>
- <button class="card" data-tab="lic" style="text-align:start;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500;min-height:64px"><span><b>Licencias: ${L.u.length} de ${L.q} en uso</b><span class="sub">${today?'Vencen a las 6:00 am':'Jornada '+esc(dname(j))}${pend().length?' · '+pend().length+' solicitud pendiente':''}</span></span><b style="color:var(--g);white-space:nowrap">Ver</b></button>
- <section><h2>Jornadas anteriores</h2>${dl.length?dl.map(([k,d])=>`<button class="hist${k===j?' sel':''}" data-day="${k}"><span>${esc(dname(k))}<span class="sub">${d.n} servicios</span></span><b>${money(d.t)}</b><i style="width:${d.t/dm*100}%"></i></button>`).join(''):'<div class="empty">Aún no hay jornadas registradas</div>'}
+ <button class="card" data-tab="lic" style="text-align:start;justify-content:space-between;gap:8px;font-weight:500;min-height:64px;display:flex"><span><b>Licencias: ${O.use.length} de ${lq} en uso</b><span class="sub">${isT?'Vencen a las 6:00 am':esc(dname(j))}${pend().length?' · '+pend().length+' solicitud pendiente':''}</span></span><b style="color:var(--g)">Ver</b></button>
+ <section><h2>Jornadas anteriores</h2>${O.days.length?O.days.map(d=>`<button class="hist${d.j===j?' sel':''}" data-day="${d.j}"><span>${esc(dname(d.j))}<span class="sub">${d.n} servicios</span></span><b>${money(d.total)}</b><i style="width:${d.total/dm*100}%"></i></button>`).join(''):'<div class="empty">Aún no hay jornadas registradas</div>'}
   <div class="tools"><button data-a="copy">Copiar resumen de la jornada</button></div></section>`;
 }
-
-/* ---------- DUEÑO: empleado (niveles 2 y 3) + corte ---------- */
 function vDet(){
- const j=ui.sel,id=ui.det,all=st.recs.filter(r=>r.j===j&&r.e===id&&!r.u).sort((a,b)=>b.ts-a.ts),R=all.filter(r=>!r.x),tot=sum(R),l=liqOf(j,id);
- const byC={};R.forEach(r=>{(byC[r.c]=byC[r.c]||{n:r.cn,q:0,m:0});byC[r.c].q++;byC[r.c].m+=r.p||0});
+ const id=O.det,all=O.recs.filter(r=>r.emp_id===id&&!r.undone_at),R=all.filter(r=>!r.cancelled_at),tot=sum(R),l=O.setl.find(s=>s.emp_id===id),ro=O.adm;
+ const byC={};R.forEach(r=>{(byC[r.cat_name]=byC[r.cat_name]||{n:r.cat_name,q:0,m:0});byC[r.cat_name].q++;byC[r.cat_name].m+=+r.price});
+ const show=all.slice(0,O.all?all.length:10);
  return `<button data-a="back" style="justify-self:start">‹ Equipo completo</button>
- <section class="big"><div class="l">${esc(ename(id))} · ${esc(dname(j))}</div><div class="two" style="margin-top:4px"><div><span>Generó</span><b style="font-size:32px">${money(tot)}</b></div><div><span>Servicios</span><b style="font-size:32px">${R.length}</b></div></div></section>
- <section><h2>Desglose por tipo</h2>${Object.values(byC).length?Object.values(byC).sort((a,b)=>b.m-a.m).map(t=>`<div class="row"><span>${esc(t.n)} × <b>${t.q}</b></span><b>${money(t.m)}</b></div>`).join(''):'<div class="empty">Sin servicios</div>'}</section>
+ <section class="big"><div class="l">${esc(ename(id))} · ${esc(dname(O.sel))}</div><div class="two" style="margin-top:4px"><div><span>Generó</span><b style="font-size:32px">${money(tot)}</b></div><div><span>Servicios</span><b style="font-size:32px">${R.length}</b></div></div></section>
+ <section><h2>Desglose por tipo</h2>${Object.values(byC).sort((a,b)=>b.m-a.m).map(t=>`<div class="row"><span>${esc(t.n)} × <b>${t.q}</b></span><b>${money(t.m)}</b></div>`).join('')||'<div class="empty">Sin servicios</div>'}</section>
  <section><h2>Registros</h2><p class="note" style="margin:-4px 0 4px">Cada registro conserva el precio que tenía al capturarse</p>
- ${all.length?all.slice(0,ui.all?all.length:10).map(r=>`<div class="reg${r.x?' x':''}"><b style="font-size:14px;white-space:nowrap">${hm(r.ts)}</b><span><b class="t" style="display:block;line-height:1.15">${esc(r.cn)}${r.mo?' · '+esc(r.mo):''}</b><span class="sub" style="font-size:13px">${r.x?'<span style="color:var(--red);font-weight:700">Cancelado '+hm(r.x.ts)+' · '+esc(r.x.why)+'</span>':'Precio aplicado '+money(r.p)}</span></span>${r.x?`<b class="t">${money(r.p)}</b>`:`<span style="display:flex;align-items:center;gap:6px"><b>${money(r.p)}</b><button class="dan" data-cx="${esc(r.id)}" aria-label="Cancelar registro de las ${hm(r.ts)}">Cancelar</button></span>`}</div>`).join('')+(all.length>10&&!ui.all?`<button data-a="all" style="width:100%;margin-top:8px">Ver los ${all.length} registros</button>`:''):'<div class="empty">Sin registros</div>'}</section>
+ ${show.map(r=>`<div class="reg${r.cancelled_at?' x':''}"><b style="font-size:14px;white-space:nowrap">${hm(r.ts)}</b><span><b class="t" style="display:block;line-height:1.15">${esc(r.cat_name)}${r.model?' · '+esc(r.model):''}</b><span class="sub" style="font-size:13px">${r.cancelled_at?'<span style="color:var(--red);font-weight:700">Cancelado '+hm(r.cancelled_at)+' · '+esc(r.cancel_reason)+'</span>':'Precio aplicado '+money(r.price)}</span></span>${r.cancelled_at||ro?`<b class="t">${money(r.price)}</b>`:`<span style="display:flex;align-items:center;gap:6px"><b>${money(r.price)}</b><button class="dan" data-cx="${esc(r.id)}" aria-label="Cancelar registro de las ${hm(r.ts)}">Cancelar</button></span>`}</div>`).join('')||'<div class="empty">Sin registros</div>'}
+ ${all.length>show.length?`<button data-a="all" style="width:100%;margin-top:8px">Ver los ${all.length} registros</button>`:''}</section>
  <section style="border:2px solid var(--g)"><h2>Corte de ${esc(ename(id))}</h2>
- ${l?`<div class="row"><span>Debía entregar</span><b>${money(tot)}</b></div><div class="row"><span>Entregó a las ${hm(l.ts)}</span><b>${money(l.v)}</b></div><div class="diff${l.v<tot?' bad':''}"><span>${Math.abs(l.v-tot)<.01?'Cuadró exacto':l.v>tot?'Sobró':'Faltó'}</span><b>${Math.abs(l.v-tot)<.01?'✓':money(Math.abs(l.v-tot))}</b></div><div class="tools"><button data-a="unliq">Corregir corte</button></div>`
- :`<div class="row"><span>Debe entregar (según la app)</span><b style="font-size:22px">${money(tot)}</b></div>
- <label for="recibido" style="display:block;font-weight:700;margin-top:8px">¿Cuánto te entregó?</label><input id="recibido" type="number" inputmode="decimal" min="0" placeholder="0" style="font-size:26px;font-weight:800">
+ ${l?`<div class="row"><span>Debía entregar</span><b>${money(tot)}</b></div><div class="row"><span>Entregó a las ${hm(l.ts)}</span><b>${money(l.amount)}</b></div><div class="diff${+l.amount<tot-.005?' bad':''}"><span>${Math.abs(l.amount-tot)<.01?'Cuadró exacto':+l.amount>tot?'Sobró':'Faltó'}</span><b>${Math.abs(l.amount-tot)<.01?'✓':money(Math.abs(l.amount-tot))}</b></div>${ro?'':'<div class="tools"><button data-a="unliq">Corregir corte</button></div>'}`
+ :ro?`<div class="row"><span>Debe entregar</span><b>${money(tot)}</b></div><p class="note">Aún sin corte.</p>`:`<div class="row"><span>Debe entregar (según la app)</span><b style="font-size:22px">${money(tot)}</b></div>
+ <label class="f" for="recibido">¿Cuánto te entregó?</label><input id="recibido" type="number" inputmode="decimal" min="0" placeholder="0" style="font-size:26px;font-weight:800">
  <div class="diff" id="dif"><span>Escribe lo recibido</span><b></b></div>
  <div class="tools"><button data-a="count">Contar billetes</button><button class="pri" data-a="liq">Confirmar recibido</button></div>
  <p class="note">Al confirmar suena la caja registradora. Es distinto al sonido de cada servicio.</p>`}</section>`;
 }
-function calcDif(){const i=$('recibido'),d=$('dif');if(!i||!d)return;const tot=sum(st.recs.filter(r=>r.j===ui.sel&&r.e===ui.det&&!r.x&&!r.u)),v=parseFloat(i.value);
+function calcDif(){const i=$('recibido'),d=$('dif');if(!i||!d)return;const tot=sum(O.recs.filter(r=>r.emp_id===O.det&&!r.undone_at&&!r.cancelled_at)),v=parseFloat(i.value);
  if(i.value===''||isNaN(v)){d.className='diff';d.innerHTML='<span>Escribe lo recibido</span><b></b>';return}
  const x=v-tot;d.className='diff'+(x<-.005?' bad':'');d.innerHTML=Math.abs(x)<.01?'<span>Cuadra exacto</span><b>✓</b>':`<span>${x>0?'Sobran':'Faltan'}</span><b>${money(Math.abs(x))}</b>`}
-
-/* ---------- DUEÑO: licencias ---------- */
-let rq={q:1,d:1,pay:'Efectivo'};
 function vLic(){
- const j=jOf(Date.now()),L=lic(j),P=pend(),act_=st.emps.filter(e=>e.on).length;
- return `<section style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><span class="sub">Licencia de negocio</span><b style="font-size:19px"><s style="color:var(--soft)">${money(BIZ)}</s> → $0</b><span class="sub" style="color:var(--g);font-weight:700">Cortesía C.E.O_DATA</span></span><span class="pill">Servicio activo</span></section>
- <section><h2>Hoy · jornada del ${esc(dname(j))}</h2><div class="stats">
-  <div><span>Contratadas</span><b>${L.q}</b></div><div><span>Usadas</span><b>${L.u.length}</b></div><div><span>Disponibles</span><b>${Math.max(0,L.q-L.u.length)}</b></div>
-  <div><span>Empleados activos</span><b>${L.u.length}<small style="font-size:14px;color:var(--soft)"> de ${act_}</small></b></div><div><span>Pendientes</span><b>${P.length}</b></div><div><span>Vencen</span><b style="font-size:19px">6:00 am</b></div></div>
-  <p class="note">Cada licencia es de un empleado por una jornada (${money(PRICE)}). Se ocupa con su primera captura y vence sola. Solo C.E.O_DATA puede activarlas.</p></section>
- ${P.map(p=>`<div class="alert"><div><b>Solicitud pendiente · ${p.q} licencia${p.q>1?'s':''}${p.d>1?' × '+p.d+' días':''} · ${money(p.q*p.d*PRICE)}</b>Enviada ${ago(p.ts)} · ${esc(p.pay)} · Esperando que C.E.O_DATA confirme tu pago</div></div>`).join('')}
- <section><h2>Solicitar licencias</h2>
-  <div class="row" style="border:0"><span style="font-weight:700">Empleados</span><span class="qty"><button data-q="-1" aria-label="Quitar uno">−</button><b>${rq.q}</b><button class="pri" data-q="1" aria-label="Agregar uno">+</button></span></div>
-  <div class="row" style="border:0;padding-top:0"><span style="font-weight:700">Días</span><span class="qty"><button data-dd="-1" aria-label="Un día menos">−</button><b>${rq.d}</b><button class="pri" data-dd="1" aria-label="Un día más">+</button></span></div>
+ const t=today(),lq=O.lic[t]||0,used=O.sel===t?O.use.length:null,P=pend(),rq=O.rq,act_=O.emps.filter(e=>e.active).length,b=O.biz;
+ return `<section style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><span class="sub">Licencia de negocio</span>${b.courtesy?`<b style="font-size:19px"><s style="color:var(--soft)">${money(BIZ)}</s> → $0</b><span class="sub" style="color:var(--g);font-weight:700">Cortesía C.E.O_DATA</span>`:`<b style="font-size:19px">${money(BIZ)}</b>`}</span><span class="pill${b.status==='active'?'':' r'}">${b.status==='active'?'Servicio activo':'Suspendido'}</span></section>
+ <section><h2>Hoy · jornada del ${esc(dname(t))}</h2><div class="stats">
+  <div><span>Contratadas</span><b>${lq}</b></div><div><span>Usadas</span><b>${used==null?'—':used}</b></div><div><span>Disponibles</span><b>${used==null?'—':Math.max(0,lq-used)}</b></div>
+  <div><span>Empleados activos</span><b>${used==null?'—':used}<small style="font-size:14px;color:var(--soft)"> de ${act_}</small></b></div><div><span>Pendientes</span><b>${P.length}</b></div><div><span>Vencen</span><b style="font-size:19px">6:00 am</b></div></div>
+  <p class="note">Cada licencia es de un empleado por una jornada (${money(PRICE)}). Se ocupa con su primera captura del día y vence sola. Solo C.E.O_DATA puede activarlas.</p></section>
+ ${P.map(p=>`<div class="alert"><div><b>Solicitud pendiente · ${p.qty} licencia${p.qty>1?'s':''}${p.days>1?' × '+p.days+' días':''} · ${money(p.qty*p.days*PRICE)}</b>Enviada ${ago(p.created_at)} · ${esc(p.pay)} · Entrega tu pago a C.E.O_DATA para que la active</div></div>`).join('')}
+ ${O.adm?'':`<section><h2>Solicitar licencias</h2>
+  <div class="row" style="border:0"><span style="font-weight:700">Empleados</span><span class="qty"><button data-rq="q" data-v="-1" aria-label="Quitar uno">−</button><b>${rq.q}</b><button class="pri" data-rq="q" data-v="1" aria-label="Agregar uno">+</button></span></div>
+  <div class="row" style="border:0;padding-top:0"><span style="font-weight:700">Días</span><span class="qty"><button data-rq="d" data-v="-1" aria-label="Un día menos">−</button><b>${rq.d}</b><button class="pri" data-rq="d" data-v="1" aria-label="Un día más">+</button></span></div>
   <div class="opts">${['Efectivo','Transferencia'].map(x=>`<button data-pay="${x}" aria-pressed="${rq.pay===x}">${x}</button>`).join('')}</div>
   <div class="row" style="border:0;margin-top:6px"><span>${rq.q} × ${money(PRICE)} × ${rq.d} día${rq.d>1?'s':''}</span><b style="font-size:28px">${money(rq.q*rq.d*PRICE)}</b></div>
   <button class="go" style="font-size:20px;min-height:58px" data-a="req">Enviar solicitud</button>
-  <p class="note">${rq.d>1?'Desde hoy hasta el '+esc(dname(addD(j,rq.d-1)))+'. ':''}Le entregas el pago a C.E.O_DATA y te activa las licencias.</p></section>
- <section><h2>Historial de pagos y activaciones</h2>${st.reqs.length?st.reqs.slice().sort((a,b)=>b.ts-a.ts).map(r=>`<div class="row"><span><b>${esc(dname(r.j0))} · ${r.q} licencia${r.q>1?'s':''}${r.d>1?' × '+r.d+' días':''}</b><span class="sub">${esc(r.pay)} · ${r.st==='ok'?'activadas '+hm(r.ok):'<span class="pill w">pendiente</span>'}</span></span><b>${money(r.q*r.d*PRICE)}</b></div>`).join(''):'<div class="empty">Aún no hay pagos</div>'}</section>
- <section class="demo"><h2>Activación por C.E.O_DATA</h2><p class="note" style="margin-top:-2px">Entrega tu pago a C.E.O_DATA: con su código activa tus licencias aquí mismo.</p>
-  ${P.length?P.map(p=>`<div class="row"><span>${p.q} × ${p.d} día${p.d>1?'s':''} · ${money(p.q*p.d*PRICE)} · ${esc(p.pay)}</span><button class="pri" data-ok="${esc(p.id)}">Activar</button></div>`).join(''):'<div class="empty">No hay solicitudes por activar</div>'}
-  <label class="ck"><input type="checkbox" id="anyH" ${st.cfg.any?'checked':''}>Permitir capturar fuera del horario de 11:00 am a 6:00 am</label>
-  <div class="tools"><button data-a="seed">Cargar datos de ejemplo</button><button class="dan" data-a="wipe">Borrar todo</button></div></section>
- <section><h2>PIN del dueño</h2><p class="note" style="margin-top:-2px">${st.pin?'Tu tablero está protegido con PIN.':'Aún no tienes PIN: cualquiera que tome este teléfono puede ver tus importes.'}</p><div class="tools"><button class="pri" data-a="newPin">${st.pin?'Cambiar PIN':'Crear PIN'}</button></div></section>`;
+  <p class="note">${rq.d>1?'Desde hoy hasta el '+esc(dname(addD(t,rq.d-1)))+'. ':''}C.E.O_DATA recibe tu solicitud al momento.</p></section>`}
+ <section><h2>Historial de pagos y activaciones</h2>${O.reqs.length?O.reqs.map(r=>`<div class="row"><span><b>${esc(dname(r.j0))} · ${r.qty} licencia${r.qty>1?'s':''}${r.days>1?' × '+r.days+' días':''}</b><span class="sub">${esc(r.decided_pay||r.pay)} · ${r.status==='approved'?'activadas '+hm(r.decided_at):r.status==='rejected'?'<span class="pill r">rechazada</span>':'<span class="pill w">pendiente</span>'}</span></span><b>${money(r.qty*r.days*PRICE)}</b></div>`).join(''):'<div class="empty">Aún no hay pagos</div>'}</section>
+ ${O.adm?'':`<section><h2>Mi cuenta</h2><div class="tools"><button data-a="logout">Cerrar sesión</button></div></section>`}`;
 }
-
-/* ---------- DUEÑO: catálogo ---------- */
 function vCat(){
- return `<section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Servicios y precios</h2><button class="pri" data-a="newC">+ Nuevo</button></div>
- ${st.cat.map(c=>`<div class="row"><span style="display:flex;align-items:center;gap:12px;color:var(--g)">${IC[c.ic]||IC.gen}<span><b style="font-size:18px;color:${c.on?'var(--ink)':'var(--soft)'}">${esc(c.n)}</b><span class="sub">${c.on?(c.m?'Pide modelo':'Sin modelo'):'Desactivado'}</span></span></span><span style="display:flex;align-items:center;gap:8px"><b style="font-size:19px;${c.p==null?'color:var(--red)':''}">${c.p==null?'Sin precio':money(c.p)}</b><button data-ec="${esc(c.id)}">Editar</button></span></div>`).join('')}
- <p class="note">Cambiar un precio no altera lo ya registrado: cada servicio guarda el precio del momento en que se capturó.${st.cat.some(c=>c.on&&c.p==null)?' <b style="color:var(--red)">Define el precio de los servicios marcados “Sin precio”: mientras no lo tengan se registran en $0.</b>':''}</p></section>
- <section><h2>Nombre del negocio</h2><div class="dayrow"><input id="bizN" value="${esc(st.biz)}" aria-label="Nombre del negocio" maxlength="40"><button data-a="biz">Guardar</button></div></section>`;
+ return `<section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Servicios y precios</h2>${O.adm?'':'<button class="pri" data-a="newC">+ Nuevo</button>'}</div>
+ ${O.cat.map(c=>`<div class="row"><span style="display:flex;align-items:center;gap:12px;color:var(--g)">${IC[c.icon]||IC.gen}<span><b style="font-size:18px;color:${c.active?'var(--ink)':'var(--soft)'}">${esc(c.name)}</b><span class="sub">${c.active?(c.needs_model?'Pide modelo':'Sin modelo'):'Desactivado'}</span></span></span><span style="display:flex;align-items:center;gap:8px"><b style="font-size:19px;${c.price==null?'color:var(--red)':''}">${c.price==null?'Sin precio':money(c.price)}</b>${O.adm?'':`<button data-ec="${esc(c.id)}">Editar</button>`}</span></div>`).join('')}
+ <p class="note">Cambiar un precio no altera lo ya registrado: cada servicio guarda el precio del momento en que se capturó.${O.cat.some(c=>c.active&&c.price==null)?' <b style="color:var(--red)">Define el precio de los servicios marcados “Sin precio”: mientras no lo tengan se registran en $0.</b>':''}</p></section>
+ ${O.adm?'':`<section><h2>Nombre del negocio</h2><div class="dayrow"><input id="bizN" value="${esc(O.biz.name)}" aria-label="Nombre del negocio" maxlength="40"><button data-a="biz">Guardar</button></div></section>`}`;
 }
 function dlgCat(id){
- const c=st.cat.find(x=>x.id===id)||{id:null,n:'',p:'',m:true,on:true};
+ const c=O.cat.find(x=>x.id===id)||{id:'',name:'',price:'',needs_model:true,active:true};
  $('dlgB').innerHTML=`<h2>${c.id?'Editar servicio':'Nuevo servicio'}</h2>
- <label for="cN">Nombre</label><input id="cN" value="${esc(c.n)}" maxlength="30">
- <label for="cP">Precio</label><input id="cP" type="number" inputmode="decimal" min="0" value="${c.p==null?'':c.p}">
- <label class="ck"><input type="checkbox" id="cM" ${c.m?'checked':''}>Pedir modelo del vehículo</label>
- <label class="ck"><input type="checkbox" id="cO" ${c.on?'checked':''}>Activo (aparece para los empleados)</label>
- <div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-sc="${esc(c.id||'')}">Guardar</button></div>`;$('dlg').showModal();
+ <label class="f" for="cN">Nombre</label><input id="cN" value="${esc(c.name)}" maxlength="30">
+ <label class="f" for="cP">Precio</label><input id="cP" type="number" inputmode="decimal" min="0" value="${c.price==null?'':c.price}">
+ <label class="ck"><input type="checkbox" id="cM" ${c.needs_model?'checked':''}>Pedir modelo del vehículo</label>
+ <label class="ck"><input type="checkbox" id="cO" ${c.active?'checked':''}>Activo (aparece para los empleados)</label>
+ <div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-sc="${esc(c.id)}">Guardar</button></div>`;$('dlg').showModal();
 }
-
-/* ---------- DUEÑO: equipo ---------- */
 function vEq(){
- const j=jOf(Date.now()),L=lic(j);
- return `<section><h2>Agregar empleado</h2><div class="dayrow"><input id="newE" placeholder="Nombre o apodo" maxlength="24" aria-label="Nombre o apodo del empleado"><button class="pri" data-a="addE">Agregar</button></div>
- <p class="note">No tiene costo registrar empleados. La licencia de ${money(PRICE)} se ocupa el día que trabajan. Para capturar, cada empleado toca su nombre en la vista Empleado de este teléfono.</p></section>
- <section><h2>Empleados</h2>${st.emps.length?st.emps.map(e=>`<div class="row"><span><b style="font-size:18px;color:${e.on?'var(--ink)':'var(--soft)'}">${esc(e.n)}</b><span class="sub">${e.on?(L.u.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy'):'Desactivado · su historial se conserva'}</span></span><span style="display:flex;gap:6px">${e.on?`<button class="dan" data-te="${esc(e.id)}">Desactivar</button>`:`<button data-te="${esc(e.id)}">Reactivar</button>`}</span></div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}</section>`;
+ const t=today(),usedT=O.sel===t?O.use.map(u=>u.emp_id):[];
+ return `${O.adm?'':`<section><h2>Agregar empleado</h2><div class="dayrow"><input id="newE" placeholder="Nombre o apodo" maxlength="24" aria-label="Nombre o apodo del empleado"><button class="pri" data-a="addE">Agregar</button></div>
+ <p class="note">Al agregarlo te damos su enlace para mandárselo por WhatsApp. Lo abre en su celular, crea su PIN y solo ve la pantalla para capturar. Registrar empleados no cuesta: la licencia de ${money(PRICE)} se ocupa el día que trabajan.</p></section>`}
+ <section><h2>Empleados</h2>${O.emps.length?O.emps.map(e=>`<div class="row" style="flex-wrap:wrap"><span><b style="font-size:18px;color:${e.active?'var(--ink)':'var(--soft)'}">${esc(e.name)}</b><span class="sub">${e.active?(usedT.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy'):'Desactivado · su historial se conserva'}</span></span>${O.adm?'':`<span style="display:flex;gap:6px;flex-wrap:wrap">${e.active?`<button class="wa" data-link="${esc(e.id)}">Enviar enlace</button><button class="dan" data-te="${esc(e.id)}" data-v="0">Desactivar</button>`:`<button data-te="${esc(e.id)}" data-v="1">Reactivar</button>`}</span>`}</div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}
+ ${O.adm?'':'<p class="note">¿Perdió su celular o su PIN? Toca Enviar enlace › Enlace nuevo: el anterior deja de funcionar.</p>'}</section>`;
+}
+function dlgLink(e,isNew){
+ const link=empLink(e.invite_code),msg=`Hola ${e.name}, este es tu acceso a Viene Viene Digital de ${O.biz.name}. Ábrelo en tu celular y crea tu PIN: ${link}`;
+ $('dlgB').innerHTML=`<h2>${isNew?'Listo: ':''}Enlace de ${esc(e.name)}</h2><p class="note" style="font-size:16px">Mándaselo por WhatsApp. Lo abre en su celular, crea su PIN de 4 números y solo verá la pantalla de captura.</p>
+ <p style="word-break:break-all;background:var(--chip);border-radius:12px;padding:10px;font-size:14px">${esc(link)}</p>
+ <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><button class="dan" data-reset="${esc(e.id)}">Enlace nuevo (el anterior deja de servir)</button><button data-a="close">Cerrar</button></div>`;
+ if(!$('dlg').open)$('dlg').showModal();
 }
 
-/* ---------- EMPLEADO ---------- */
-function vEmp(){
- const e=emp(me);
- if(!e||!e.on){const A_=st.emps.filter(x=>x.on);return `<section><h2>¿Quién eres?</h2>${A_.length?A_.map(x=>`<button class="lnk" data-me="${esc(x.id)}"><b style="font-size:20px">${esc(x.n)}</b><span>›</span></button>`).join(''):'<div class="empty">El dueño aún no ha registrado empleados. Cambia a la vista Dueño › Equipo.</div>'}
- <p class="note">Toca tu nombre para registrar tus servicios. Si no apareces, pídele al dueño que te agregue en Equipo.</p></section>`}
- const C=st.cat.filter(c=>c.on),sel=C.find(c=>c.id===ui.cap.c);
- const fr={};st.recs.forEach(r=>{if(r.mo)fr[r.mo]=(fr[r.mo]||0)+1});
- const top=Object.entries(fr).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,6);
- const chips=(top.length?top:['Versa','Jetta','Aveo','Frontier','Italika','Tsuru']).slice(0,6);
- return `<div style="font-size:18px;font-weight:700">1. ¿Qué servicio fue?</div>
- <div class="tiles">${C.map(c=>`<button class="tile" data-c="${esc(c.id)}" aria-pressed="${ui.cap.c===c.id}">${IC[c.ic]||IC.gen}<span><b>${esc(c.n)}</b><span>${c.p==null?'Precio por definir':money(c.p)}</span></span></button>`).join('')}</div>
- ${sel&&!sel.m?'':`<label for="modelo" style="font-size:18px;font-weight:700">2. Modelo del vehículo</label>
- <div><input id="modelo" value="${esc(ui.cap.mo)}" placeholder="Versa, Jetta, Frontier…" maxlength="30" autocomplete="off" style="font-size:24px;font-weight:700;min-height:58px;border-color:${ui.cap.mo?'var(--g)':'var(--line)'}">
- <div class="chips">${chips.map(m=>`<button data-mo="${esc(m)}">${esc(m)}</button>`).join('')}</div></div>`}
- <button class="go" id="save" ${canSave()?'':'disabled'}>${sel&&!sel.m?'2':'3'}. Guardar</button>
- <div id="lastBox"></div>`;
+/* ================= C.E.O_DATA ================= */
+const AD={list:[],reqs:[],ch:null};
+async function adminStart(){
+ MODE='adm';showNav(false);$('viewas').hidden=true;
+ head(`<div><h1>Panel C.E.O_DATA</h1><p>Clientes, licencias y cobros</p></div>`,`<button class="hb" data-a="logout">Salir</button>`);
+ app('<section><h2>Cargando…</h2></section>');
+ try{await adminLoad()}catch(e){app(`<section class="err">${esc(emsg(e))}</section><button class="go" data-a="reload">Reintentar</button>`);return}
+ if(AD.ch)sb.removeChannel(AD.ch);
+ AD.ch=sb.channel('adm').on('postgres_changes',{event:'*',schema:'public',table:'requests'},async p=>{if(p.eventType==='INSERT'){register();toast('Nueva solicitud de licencias')}await adminLoad();if(MODE==='adm')adminRender()})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'records'},()=>{clearTimeout(AD.t);AD.t=setTimeout(async()=>{await adminLoad();if(MODE==='adm')adminRender()},4000)}).subscribe();
+ adminRender();
 }
-function canSave(){const c=st.cat.find(x=>x.id===ui.cap.c&&x.on);return !!c&&(!c.m||ui.cap.mo.trim().length>=2)}
-function drawLast(){
- const b=$('lastBox');if(!b)return;clearInterval(undoT);
- const r=st.recs.filter(x=>x.e===me&&!x.u&&!x.x).sort((a,b)=>b.ts-a.ts)[0];
- const tick=()=>{const left=r?120-Math.floor((Date.now()-r.ts)/1000):0;
-  if(!r||left<-600){b.innerHTML='';clearInterval(undoT);return}
-  b.innerHTML=`<div class="last"><span style="display:flex;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#5fd38a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="13" r="11"/><path d="M8 13.5l3.5 3.5L18 10"/></svg><span style="line-height:1.2"><b style="display:block">${esc(r.cn)}${r.mo?' '+esc(r.mo):''} registrado</b><span style="font-size:14px;opacity:.85">${hm(r.ts)} · se guardó con tu nombre</span></span></span>${left>0?`<button data-a="undo">Deshacer ${Math.floor(left/60)}:${pad(left%60)}</button>`:''}</div>`};
- tick();undoT=setInterval(tick,1000);
+async function adminLoad(){
+ const[l,r]=await Promise.all([rpc('admin_overview'),q(sb.from('requests').select('*').order('created_at',{ascending:false}).limit(300))]);AD.list=l||[];AD.reqs=r||[];
 }
-function save(){
- if(!canSave())return;
- if(!inHours()&&!st.cfg.any){toast('Fuera de horario: la jornada es de 11:00 am a 6:00 am',1);return}
- const now=Date.now(),j=jOf(now),L={...lic(j)};L.u=[...L.u];
- if(!L.u.includes(me)){if(L.u.length>=L.q){toast('No hay licencia disponible hoy. Avisa al dueño.',1);return}L.u.push(me)}
- st.lic[j]=L;const c=st.cat.find(x=>x.id===ui.cap.c);
- const r={id:uid('r'),ts:now,j,e:me,c:c.id,cn:c.n,mo:c.m?ui.cap.mo.trim().replace(/\s+/g,' ').replace(/^./,x=>x.toUpperCase()):'',p:c.p==null?0:c.p};st.recs.push(r);live=r;liveNew=true;
- store();ui.cap={c:null,mo:''};render();toast('Guardado ✓');
- try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
+function adminRender(){
+ const L=AD.list,P=AD.reqs.filter(r=>r.status==='pending'),bn=id=>(L.find(b=>b.id===id)||{}).name||'Negocio';
+ const ok=AD.reqs.filter(r=>r.status==='approved'),t=today();
+ const incT=ok.filter(r=>jOf(r.decided_at)===t).reduce((s,r)=>s+r.qty*r.days*PRICE,0),incAll=ok.reduce((s,r)=>s+r.qty*r.days*PRICE,0);
+ app(`<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+  <div><span>Clientes activos</span><b>${L.filter(b=>b.status==='active').length}</b></div><div><span>Suspendidos</span><b style="color:var(--red)">${L.filter(b=>b.status!=='active').length}</b></div>
+  <div><span>Licencias hoy</span><b>${L.reduce((s,b)=>s+ +b.lic_qty,0)}</b></div><div><span>Tus ingresos hoy</span><b>${money(incT)}</b></div>
+  <div><span>Ingresos totales</span><b>${money(incAll)}</b></div><div><span>Registrado hoy por clientes</span><b>${money(L.reduce((s,b)=>s+ +b.total,0))}</b></div></div>
+ <section style="border:2px solid var(--amb)"><h2>Solicitudes por cobrar</h2>${P.length?P.map(p=>`<div class="row" style="flex-wrap:wrap"><span><b>${esc(bn(p.biz_id))}</b><span class="sub">${p.qty} licencia${p.qty>1?'s':''} × ${p.days} día${p.days>1?'s':''} · ${esc(p.pay)} · ${ago(p.created_at)}</span></span><b style="font-size:22px">${money(p.qty*p.days*PRICE)}</b>
+  <div class="tools" style="width:100%;margin-top:4px"><button class="pri" data-ap="${esc(p.id)}" data-pay="Efectivo">Cobré en efectivo</button><button class="pri" data-ap="${esc(p.id)}" data-pay="Transferencia">Cobré por transferencia</button><button class="dan" data-rj="${esc(p.id)}">Rechazar</button></div></div>`).join(''):'<div class="empty">No hay solicitudes pendientes</div>'}</section>
+ <section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Clientes</h2><button class="pri" data-a="newBiz">+ Nuevo negocio</button></div>
+ ${L.length?L.map(b=>`<div class="card" style="margin-top:10px"><div class="row" style="border:0;padding:0"><span><b style="font-size:19px">${esc(b.name)}</b><span class="sub">${b.owner_email?esc(b.owner_email):'Sin dueño aún · código <b>'+esc(b.claim_code)+'</b>'}</span></span><span class="pill${b.status==='active'?'':' r'}">${b.status==='active'?'Activo':'Suspendido'}</span></div>
+  <div class="stats" style="margin-top:8px"><div><span>Licencias hoy</span><b>${b.lic_used}/${b.lic_qty}</b></div><div><span>Servicios hoy</span><b>${b.recs}</b></div><div><span>Registrado hoy</span><b style="font-size:20px">${money(b.total)}</b></div></div>
+  <div class="tools"><button data-view="${esc(b.id)}">Ver tablero</button><button class="pri" data-grant="${esc(b.id)}">Dar licencias</button>${b.claim_code?`<button class="wa" data-inviteb="${esc(b.id)}">Mandar acceso al dueño</button>`:''}<button class="${b.status==='active'?'dan':'pri'}" data-st="${esc(b.id)}" data-v="${b.status==='active'?'suspended':'active'}">${b.status==='active'?'Suspender':'Reactivar'}</button></div>
+  <label class="ck"><input type="checkbox" data-anyh="${esc(b.id)}" ${b.any_hours?'checked':''}>Permitir capturar fuera de 11:00 am – 6:00 am</label></div>`).join(''):'<div class="empty">Aún no tienes clientes. Toca “Nuevo negocio”.</div>'}</section>
+ <section><h2>Exportar</h2><p class="note" style="margin-top:-2px">Todos los registros de los últimos 90 días, para Excel.</p><div class="tools"><button data-a="csv">Descargar CSV</button></div></section>`);
 }
-
-/* ---------- render ---------- */
-function render(){
- drawHead();clearInterval(undoT);
- if(ui.mode==='own'&&liveNew){liveNew=false;coin()}
- const m=$('app');
- if(ui.mode==='emp'){m.innerHTML=vEmp();drawLast()}
- else m.innerHTML=ui.det?vDet():ui.tab==='lic'?vLic():ui.tab==='cat'?vCat():ui.tab==='eq'?vEq():vTab();
- H&&H.snapshot&&H.snapshot(snap);
+function dlgInviteBiz(b){
+ const link=location.href.split('#')[0],msg=`Hola, aquí está tu acceso a Viene Viene Digital para ${b.name}. 1) Abre ${link} 2) Toca "Crear cuenta" con tu correo y una contraseña 3) Escribe tu código de negocio: ${b.claim_code}`;
+ $('dlgB').innerHTML=`<h2>Acceso para el dueño</h2><p>Negocio: <b>${esc(b.name)}</b></p><p class="code">${esc(b.claim_code)}</p><p class="note" style="font-size:15px">El dueño abre la app, crea su cuenta y escribe este código. Solo sirve una vez.</p>
+ <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><button data-a="close">Cerrar</button></div>`;
+ if(!$('dlg').open)$('dlg').showModal();
 }
 
-/* ---------- datos de ejemplo ---------- */
-function seed(){
- const s=DEF();s.biz='Estacionamiento Plaza Centro';
- const E=['Toño','Lupe','Beto','El Güero'].map(n=>({id:uid('e'),n,on:true,code:code()}));s.emps=E;
- const now=Date.now(),jN=jOf(now),jP=addD(jN,-1),MO={moto:['Italika','Vento','Honda'],auto:['Versa','Jetta','Aveo','Sentra','Tsuru','March','Spark'],cam:['Frontier','Hilux','CR-V','Ranger']};
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- const gen=(j,until)=>{const t0=jStart(j);[0,1,2].forEach(k=>{let t=t0+Math.random()*1800000;while(t<until){const c=pick(['auto','auto','auto','auto','cam','cam','moto','moto','carga']),it=s.cat.find(x=>x.id===c);s.recs.push({id:uid('r'),ts:t,j,e:E[k].id,c,cn:it.n,mo:it.m?pick(MO[c]):'',p:it.p==null?0:it.p});t+=900000+Math.random()*2700000}})};
- gen(jP,jStart(jP)+19*3600000);s.lic[jP]={q:3,u:E.slice(0,3).map(e=>e.id)};
- s.liq[jP]={};E.slice(0,3).forEach((e,i)=>{const t=sum(s.recs.filter(r=>r.j===jP&&r.e===e.id));s.liq[jP][e.id]={v:i===1?t-20:t,ts:jStart(jP)+19*3600000-600000}});
- const lim=Math.min(now,jStart(jN)+19*3600000);
- if(lim>jStart(jN)){gen(jN,lim);s.lic[jN]={q:3,u:E.slice(0,3).map(e=>e.id)}}else s.lic[jN]={q:3,u:[]};
- const dup=s.recs.filter(r=>r.j===jP&&r.c==='auto')[0];if(dup)dup.x={ts:dup.ts+400000,why:'Capturado dos veces'};
- s.reqs=[{id:uid('q'),ts:jStart(jP)-3600000,q:3,d:1,j0:jP,pay:'Transferencia',st:'ok',ok:jStart(jP)-3000000},{id:uid('q'),ts:jStart(jN)-3600000,q:3,d:1,j0:jN,pay:'Efectivo',st:'ok',ok:jStart(jN)-3200000}];
- s.pin=st.pin;st=s;store();ui={...ui,det:null,sel:jN,tab:'tab'};render();toast('Datos de ejemplo cargados');
+/* ================= navegación ================= */
+async function route(){
+ if(!sb){head('<div><h1>Viene Viene Digital</h1><p>Preparando el servidor</p></div>');app('<section><h2>Estamos terminando de configurar el servidor</h2><p>Vuelve a abrir este enlace en unos minutos.</p></section>');return}
+ const m=location.hash.match(/^#e=([A-Za-z0-9-]+)/);
+ if(m){E.code=m[1].toUpperCase();ls.del(KT);E.tok=null;MODE='emp';showNav(false);return empClaimView()}
+ if(E.tok&&MODE!=='login')return empStart();
+ const{data:{session}}=await sb.auth.getSession();
+ if(!session)return loginView();
+ try{
+  if(await rpc('is_admin'))return adminStart();
+  const b=await q(sb.from('businesses').select('id,status,name').maybeSingle());
+  if(!b)return claimBizView();
+  if(b.status!=='active'){MODE='susp';showNav(false);head(`<div><h1>${esc(b.name)}</h1><p>Servicio suspendido</p></div>`,`<button class="hb" data-a="logout">Salir</button>`);app('<section class="err">Tu servicio está suspendido. Tus registros se conservan. Comunícate con C.E.O_DATA para reactivarlo.</section>');return}
+  ownerStart(b.id,false);
+ }catch(e){app(`<section class="err">${esc(emsg(e))}</section><button class="go" data-a="reload">Reintentar</button>`)}
 }
+addEventListener('hashchange',route);
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&MODE!=='emp')loginView()});
 
-/* ---------- eventos ---------- */
-function askPin(){if(ui.mode==='own')return;
- $('dlgB').innerHTML=st.pin?`<h2>PIN del dueño</h2><label for="pinI">Escribe tu PIN de 4 dígitos</label><input id="pinI" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:28px;letter-spacing:8px"><p class="note" id="pinE"></p><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="pinOk">Entrar</button></div>`
- :`<h2>Crea tu PIN de dueño</h2><p class="note">Con este PIN solo tú entras al tablero y a los importes. No se lo des a tus empleados.</p><label for="pinI">PIN de 4 dígitos</label><input id="pinI" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:28px;letter-spacing:8px"><p class="note" id="pinE"></p><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="pinOk">Guardar PIN</button></div>`;
- $('dlg').showModal();$('pinI').focus()}
-$('mOwn').addEventListener('click',()=>{if(!st.pin){ui.mode='own';render();return}askPin()});
-$('mEmp').addEventListener('click',()=>{ui.mode='emp';ui.det=null;render()});
-document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='snd'){st.cfg.snd=!st.cfg.snd;store();drawHead();if(st.cfg.snd)coin();toast(st.cfg.snd?'Sonido activado':'Sonido apagado')}
- if(b.id==='out'){me=null;try{localStorage.removeItem(KM)}catch(e){}render()}});
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;ui.tab=b.dataset.tab;ui.det=null;render();scrollTo(0,0)});
-$('app').addEventListener('input',e=>{const t=e.target;
- if(t.id==='modelo'){ui.cap.mo=t.value;$('save').disabled=!canSave();t.style.borderColor=t.value?'var(--g)':'var(--line)';H&&H.snapshot&&H.snapshot(snap)}
- if(t.id==='recibido')calcDif()});
-$('app').addEventListener('change',e=>{const t=e.target;
- if(t.id==='day'&&t.value){ui.sel=t.value;render()}
- if(t.id==='anyH'){st.cfg.any=t.checked;store();toast(t.checked?'Captura permitida a cualquier hora (prueba)':'Horario normal: 11:00 am a 6:00 am')}});
-$('app').addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='modelo')save();if(e.target.id==='newE')addE()}});
-function addE(){const i=$('newE'),n=i.value.trim();if(!n){i.focus();return}if(st.emps.some(x=>x.on&&x.n.toLowerCase()===n.toLowerCase())){toast('Ya hay un empleado con ese nombre',1);return}st.emps.push({id:uid('e'),n,on:true,code:code()});store();render();toast(n+' agregado');$('newE')?.focus()}
-async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){toast('No se pudo copiar',1)}}
-$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab){ui.tab=d.tab;ui.det=null;render();scrollTo(0,0);return}
- if(d.det){ui.det=d.det;ui.all=false;render();scrollTo(0,0);return}
- if(d.day){ui.sel=d.day;render();scrollTo(0,0);return}
- if(d.me){me=d.me;try{localStorage.setItem(KM,me)}catch(x){}render();return}
- if(d.c){ui.cap.c=d.c;const c=st.cat.find(x=>x.id===d.c);render();if(c&&c.m&&!ui.cap.mo)$('modelo')?.focus();return}
- if(d.mo){ui.cap.mo=d.mo;render();return}
- if(d.q){rq.q=Math.max(1,Math.min(50,rq.q+ +d.q));render();return}
- if(d.dd){rq.d=Math.max(1,Math.min(45,rq.d+ +d.dd));render();return}
- if(d.pay){rq.pay=d.pay;render();return}
- if(d.ok){const p=st.reqs.find(x=>x.id===d.ok);if(!p)return;$('dlgB').innerHTML=`<h2>Activación C.E.O_DATA</h2><p>${p.q} licencia${p.q>1?'s':''} × ${p.d} día${p.d>1?'s':''} · <b>${money(p.q*p.d*PRICE)}</b> · ${esc(p.pay)}</p><label for="ceoI">Código de C.E.O_DATA</label><input id="ceoI" type="password" inputmode="numeric" autocomplete="off" style="font-size:26px;letter-spacing:6px"><p class="note" id="ceoE">Lo escribe C.E.O_DATA al recibir tu pago.</p><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="ceoOk" data-id="${esc(p.id)}">Activar</button></div>`;$('dlg').showModal();$('ceoI').focus();return}
+/* ================= eventos ================= */
+async function run(fn,ok){try{const r=await fn();if(ok)toast(ok);return r}catch(e){toast(emsg(e),1);throw e}}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('No se pudo copiar',1)}}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ try{
+ if(b.id==='save'){empSave();return}
+ if(d.tab&&MODE==='own'){O.tab=d.tab;O.det=null;ownerRender();scrollTo(0,0);return}
+ if(d.c){E.cap.c=d.c;empView();const c=E.s.catalog.find(x=>x.id===d.c);if(c&&c.needs_model&&!E.cap.mo)$('modelo')?.focus();return}
+ if(d.mo){E.cap.mo=d.mo;empView();return}
+ if(d.det){O.det=d.det;O.all=false;ownerRender();scrollTo(0,0);return}
+ if(d.day){O.sel=d.day;await loadDay();ownerRender();scrollTo(0,0);return}
+ if(d.rq){O.rq[d.rq]=Math.max(1,Math.min(d.rq==='q'?100:60,O.rq[d.rq]+ +d.v));ownerRender();return}
+ if(d.pay&&MODE==='own'){O.rq.pay=d.pay;ownerRender();return}
  if(d.ec){dlgCat(d.ec);return}
- if(d.te){const x=emp(d.te);x.on=!x.on;store();render();toast(x.n+(x.on?' reactivado':' desactivado'));return}
- if(d.cx){const r=st.recs.find(x=>x.id===d.cx);$('dlgB').innerHTML=`<h2>¿Cancelar este registro?</h2><p>${esc(r.cn)}${r.mo?' '+esc(r.mo):''} · ${hm(r.ts)} · ${money(r.p)}</p><p class="note">No se borra: queda marcado como cancelado, con el motivo, y deja de sumar.</p>
+ if(d.sc!==undefined){const n=$('cN').value.trim(),pv=$('cP').value,p=pv===''?null:parseFloat(pv);if(!n){$('cN').focus();return}
+  await run(()=>rpc('owner_cat_save',{p_id:d.sc||null,p_name:n,p_price:p,p_needs:$('cM').checked,p_active:$('cO').checked}),'Servicio guardado');$('dlg').close();O.cat=await q(sb.from('catalog').select('*').eq('biz_id',O.biz.id).order('sort'));ownerRender();return}
+ if(d.te){await run(()=>rpc('owner_emp_set',{p_emp:d.te,p_active:d.v==='1'}),d.v==='1'?'Reactivado':'Desactivado: ya no puede capturar');O.emps=await q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',O.biz.id).order('created_at'));ownerRender();return}
+ if(d.link){dlgLink(O.emps.find(x=>x.id===d.link));return}
+ if(d.reset){const c=await run(()=>rpc('owner_emp_reset',{p_emp:d.reset}),'Enlace nuevo creado');O.emps=await q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',O.biz.id).order('created_at'));dlgLink(O.emps.find(x=>x.id===d.reset),true);return}
+ if(d.copy){copy(d.copy,'Mensaje copiado');return}
+ if(d.cx){const r=O.recs.find(x=>x.id===d.cx);$('dlgB').innerHTML=`<h2>¿Cancelar este registro?</h2><p>${esc(r.cat_name)}${r.model?' '+esc(r.model):''} · ${hm(r.ts)} · ${money(r.price)}</p><p class="note">No se borra: queda marcado como cancelado, con el motivo, y deja de sumar.</p>
   <div class="opts" style="grid-template-columns:1fr">${['Capturado dos veces','Tipo de vehículo equivocado','No se realizó el servicio'].map((w,i)=>`<button data-why="${w}" aria-pressed="${i===0}">${w}</button>`).join('')}</div>
   <div class="tools"><button data-a="close">No, dejarlo</button><button class="dan" data-cxok="${esc(r.id)}">Sí, cancelar</button></div>`;$('dlg').showModal();return}
+ if(d.why){b.parentElement.querySelectorAll('[data-why]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.cxok){const w=$('dlgB').querySelector('[data-why][aria-pressed=true]');await run(()=>rpc('owner_cancel',{p_rec:d.cxok,p_reason:w?w.dataset.why:'Sin motivo'}),'Registro cancelado');$('dlg').close();await loadDay();ownerRender();return}
+ if(d.ap){await run(()=>rpc('admin_decide',{p_req:d.ap,p_ok:true,p_pay:d.pay}),'Licencias activadas');register();await adminLoad();adminRender();return}
+ if(d.rj){await run(()=>rpc('admin_decide',{p_req:d.rj,p_ok:false,p_pay:null}),'Solicitud rechazada');await adminLoad();adminRender();return}
+ if(d.view){await ownerStart(d.view,true);return}
+ if(d.st){await run(()=>rpc('admin_set',{p_biz:d.st,p_status:d.v,p_any_hours:null}),d.v==='active'?'Negocio reactivado':'Negocio suspendido: acceso bloqueado');await adminLoad();adminRender();return}
+ if(d.inviteb){dlgInviteBiz(AD.list.find(x=>x.id===d.inviteb));return}
+ if(d.grant){const bz=AD.list.find(x=>x.id===d.grant);$('dlgB').innerHTML=`<h2>Dar licencias</h2><p><b>${esc(bz.name)}</b> · desde hoy</p><label class="f" for="gq">Empleados</label><input id="gq" type="number" inputmode="numeric" min="1" value="1"><label class="f" for="gd">Días</label><input id="gd" type="number" inputmode="numeric" min="1" value="1">
+  <div class="opts" style="margin-top:12px"><button data-gp="Efectivo" aria-pressed="true">Efectivo</button><button data-gp="Transferencia" aria-pressed="false">Transferencia</button></div><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-gok="${esc(bz.id)}">Activar</button></div>`;$('dlg').showModal();return}
+ if(d.gp){b.parentElement.querySelectorAll('[data-gp]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.gok){const qn=parseInt($('gq').value,10),dn=parseInt($('gd').value,10),pp=$('dlgB').querySelector('[data-gp][aria-pressed=true]').dataset.gp;if(!(qn>0&&dn>0))return;await run(()=>rpc('admin_grant',{p_biz:d.gok,p_qty:qn,p_days:dn,p_pay:pp}),'Licencias activadas');$('dlg').close();await adminLoad();adminRender();return}
  switch(d.a){
-  case 'seed':seed();break;
-  case 'goEq':ui.tab='eq';render();break;
-  case 'newPin':{const o=st.pin;st.pin=null;ui.mode='emp';askPin();st.pin=o;$('dlgB').querySelector('[data-a=pinOk]').dataset.a='pinNew';ui.mode='own';break}
-  case 'hoy':ui.sel=jOf(Date.now());render();break;
-  case 'back':ui.det=null;ui.all=false;render();break;
-  case 'all':ui.all=true;render();break;
-  case 'addE':addE();break;
+  case 'reload':location.reload();break;
+  case 'toOwner':MODE='login';loginView();break;
+  case 'claim':empClaim();break;
+  case 'empOut':$('dlgB').innerHTML='<h2>¿Salir?</h2><p>Para volver a entrar necesitarás tu enlace y tu PIN.</p><div class="tools"><button data-a="close">No</button><button class="dan" data-a="empOutOk">Sí, salir</button></div>';$('dlg').showModal();break;
+  case 'empOutOk':$('dlg').close();empLogout();break;
+  case 'undo':{const L=E.last;if(!L||!L.rid)break;try{await rpc('emp_undo',{p_token:E.tok,p_rec:L.rid});E.last=null;toast('Registro deshecho');empView()}catch(x){toast(emsg(x),1)}break}
+  case 'login':doAuth(false);break;
+  case 'signup':doAuth(true);break;
+  case 'claimBiz':{const c=$('bc').value.trim();if(!c)break;try{await rpc('owner_claim',{p_code:c});toast('Negocio activado');route()}catch(x){toast(emsg(x),1)}break}
+  case 'logout':if(O.ch)sb.removeChannel(O.ch);if(AD.ch)sb.removeChannel(AD.ch);await sb.auth.signOut();loginView();break;
+  case 'admBack':if(O.ch)sb.removeChannel(O.ch);O.ch=null;adminStart();break;
+  case 'snd':SND=!SND;ls.set('vvd-snd',SND?'1':'0');ownerHead();if(SND)coin();toast(SND?'Sonido activado':'Sonido apagado');break;
+  case 'hoy':O.sel=today();await loadDay();ownerRender();break;
+  case 'back':O.det=null;O.all=false;ownerRender();break;
+  case 'all':O.all=true;ownerRender();break;
+  case 'addE':{const i=$('newE'),n=i.value.trim();if(!n){i.focus();break}const code=await run(()=>rpc('owner_add_emp',{p_name:n}));O.emps=await q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',O.biz.id).order('created_at'));ownerRender();dlgLink(O.emps.find(x=>x.invite_code===code),true);break}
   case 'newC':dlgCat(null);break;
-  case 'biz':{const v=$('bizN').value.trim();if(v){st.biz=v;store();render();toast('Nombre guardado')}break}
-  case 'req':st.reqs.push({id:uid('q'),ts:Date.now(),q:rq.q,d:rq.d,j0:jOf(Date.now()),pay:rq.pay,st:'p'});store();rq={q:1,d:1,pay:'Efectivo'};render();toast('Solicitud enviada a C.E.O_DATA');break;
-  case 'wipe':$('dlgB').innerHTML='<h2>¿Borrar todo?</h2><p>Se borran empleados, registros y licencias de este teléfono. Solo para reiniciar la demostración.</p><div class="tools"><button data-a="close">No</button><button class="dan" data-a="wipeOk">Sí, borrar</button></div>';$('dlg').showModal();break;
-  case 'undo':{const r=st.recs.filter(x=>x.e===me&&!x.u&&!x.x).sort((a,b)=>b.ts-a.ts)[0];if(r&&Date.now()-r.ts<=120000){r.u=Date.now();store();render();toast('Registro deshecho')}else{toast('Ya pasaron 2 minutos: pide al dueño que lo cancele',1);render()}break}
-  case 'liq':{const i=$('recibido'),v=parseFloat(i.value);if(i.value===''||isNaN(v)||v<0){i.focus();toast('Escribe cuánto te entregó',1);break}(st.liq[ui.sel]=st.liq[ui.sel]||{})[ui.det]={v,ts:Date.now()};store();register();render();toast('Dinero recibido registrado');break}
-  case 'unliq':delete(st.liq[ui.sel]||{})[ui.det];store();render();break;
+  case 'biz':{const v=$('bizN').value.trim();if(v){await run(()=>rpc('owner_rename',{p_name:v}),'Nombre guardado');O.biz.name=v;ownerRender()}break}
+  case 'req':await run(()=>rpc('owner_request',{p_qty:O.rq.q,p_days:O.rq.d,p_pay:O.rq.pay}),'Solicitud enviada a C.E.O_DATA');O.rq={q:1,d:1,pay:'Efectivo'};O.reqs=await q(sb.from('requests').select('*').eq('biz_id',O.biz.id).order('created_at',{ascending:false}).limit(60));ownerRender();break;
+  case 'liq':{const i=$('recibido'),v=parseFloat(i.value);if(i.value===''||isNaN(v)||v<0){i.focus();toast('Escribe cuánto te entregó',1);break}await run(()=>rpc('owner_settle',{p_j:O.sel,p_emp:O.det,p_amount:v}),'Dinero recibido registrado');register();await loadDay();ownerRender();break}
+  case 'unliq':await run(()=>rpc('owner_settle',{p_j:O.sel,p_emp:O.det,p_amount:null}));await loadDay();ownerRender();break;
   case 'count':dlgCount();break;
-  case 'copy':{const j=ui.sel,R=act(j),by={};R.forEach(r=>{by[r.e]=by[r.e]||{q:0,m:0};by[r.e].q++;by[r.e].m+=r.p});
-   copy([st.biz+' · jornada del '+dname(j),'Servicios: '+R.length,'Total: '+money(sum(R)),...Object.entries(by).map(([e,x])=>ename(e)+': '+x.q+' servicios · '+money(x.m))].join('\n'),'Resumen copiado');break}
- }
+  case 'useCount':{const v=cTot();$('dlg').close();const i=$('recibido');if(i){i.value=v;calcDif()}break}
+  case 'copy':{const R=act(),by={};R.forEach(r=>{by[r.emp_name]=by[r.emp_name]||{q:0,m:0};by[r.emp_name].q++;by[r.emp_name].m+=+r.price});copy([O.biz.name+' · jornada del '+dname(O.sel),'Servicios: '+R.length,'Total: '+money(sum(R)),...Object.entries(by).map(([n,x])=>n+': '+x.q+' servicios · '+money(x.m))].join('\n'),'Resumen copiado');break}
+  case 'newBiz':$('dlgB').innerHTML='<h2>Nuevo negocio</h2><label class="f" for="nb">Nombre del negocio</label><input id="nb" maxlength="40"><p class="note">Se crea con el catálogo inicial: Motocicleta $20, Automóvil $50, Camioneta $70 y Carga sin precio.</p><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="newBizOk">Crear</button></div>';$('dlg').showModal();$('nb').focus();break;
+  case 'newBizOk':{const n=$('nb').value.trim();if(!n)break;await run(()=>rpc('admin_create_biz',{p_name:n}),'Negocio creado');await adminLoad();adminRender();dlgInviteBiz(AD.list.find(x=>x.name===n&&x.claim_code)||AD.list[AD.list.length-1]);break}
+  case 'csv':{const since=addD(today(),-90),rows=await q(sb.from('records').select('*').gte('j',since).order('ts').limit(50000)),bn=id=>(AD.list.find(b=>b.id===id)||{}).name||'';
+   const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"',lines=[['negocio','jornada','fecha_hora','empleado','servicio','modelo','precio','estado'].join(','),...rows.map(r=>[bn(r.biz_id),r.j,new Date(r.ts).toLocaleString('es-MX',{timeZone:TZ}),r.emp_name,r.cat_name,r.model,r.price,r.cancelled_at?'cancelado':r.undone_at?'deshecho':'valido'].map(c).join(','))];
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}));a.download='vieneviene-registros.csv';document.body.appendChild(a);a.click();a.remove();toast(rows.length+' registros exportados');break}
+  case 'close':$('dlg').close();break;
+ }}catch(x){}
 });
-$('app').addEventListener('click',e=>{if(e.target.closest('#save'))save()});
-/* diálogo */
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='modelo'){E.cap.mo=t.value;$('save').disabled=!canSave();t.style.borderColor=t.value?'var(--g)':'var(--line)'}
+ if(t.id==='recibido')calcDif();
+ if(t.closest&&t.closest('.den')){const x=$('dnT');if(x)x.textContent=money(cTot())}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='day'&&t.value&&MODE==='own'){O.sel=t.value;try{await loadDay()}catch(x){}ownerRender()}
+ if(t.dataset.anyh){try{await rpc('admin_set',{p_biz:t.dataset.anyh,p_status:null,p_any_hours:t.checked});toast('Guardado')}catch(x){toast(emsg(x),1)}}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;
+ if(id==='modelo'){e.preventDefault();empSave()}if(id==='pin')empClaim();if(id==='pw')doAuth(false);if(id==='bc')document.querySelector('[data-a=claimBiz]').click();if(id==='newE')document.querySelector('[data-a=addE]').click()});
 const DEN=[1000,500,200,100,50,20,10,5,2,1,0.5];
 function dlgCount(){$('dlgB').innerHTML=`<h2>Contar billetes y monedas</h2><div class="den">${DEN.map((v,i)=>`<div><label for="dn${i}">${v<1?'50¢':'$'+v}</label><input id="dn${i}" data-v="${v}" type="number" inputmode="numeric" min="0" placeholder="0"></div>`).join('')}</div>
  <div class="diff" style="margin-top:12px"><span>Total contado</span><b id="dnT">$0</b></div><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="useCount">Usar este total</button></div>`;$('dlg').showModal()}
 const cTot=()=>[...document.querySelectorAll('#dlgB [data-v]')].reduce((s,i)=>s+(parseInt(i.value,10)||0)*+i.dataset.v,0);
-$('dlgB').addEventListener('input',()=>{const t=$('dnT');if(t)t.textContent=money(cTot())});
-$('dlgB').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('dlgB').querySelector('[data-a=pinOk],[data-a=ceoOk],[data-a=pinNew]');if(b){e.preventDefault();b.click()}}});
-$('dlgB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.why){b.parentElement.querySelectorAll('[data-why]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
- if(d.cxok){const r=st.recs.find(x=>x.id===d.cxok),w=$('dlgB').querySelector('[data-why][aria-pressed=true]');r.x={ts:Date.now(),why:w?w.dataset.why:'Sin motivo'};store();$('dlg').close();render();toast('Registro cancelado');return}
- if(d.sc!==undefined){const n=$('cN').value.trim(),pv=$('cP').value,p=pv===''?null:parseFloat(pv);if(!n){$('cN').focus();return}if(p!=null&&(isNaN(p)||p<0)){$('cP').focus();return}
-  let c=st.cat.find(x=>x.id===d.sc);if(!c){c={id:uid('c'),ic:'gen'};st.cat.push(c)}Object.assign(c,{n,p,m:$('cM').checked,on:$('cO').checked});store();$('dlg').close();render();toast('Servicio guardado');return}
- if(d.a==='pinNew'){const v=$('pinI').value.trim();if(!/^\d{4}$/.test(v)){$('pinE').textContent='Deben ser 4 números';return}st.pin=v;store();$('dlg').close();render();toast('PIN guardado');return}
- if(d.a==='pinOk'){const v=$('pinI').value.trim();if(!/^\d{4}$/.test(v)){$('pinE').textContent='Deben ser 4 números';return}
-  if(!st.pin){st.pin=v;store();$('dlg').close();toast('PIN guardado');render();return}
-  if(v!==st.pin){$('pinE').textContent='PIN incorrecto';$('pinI').value='';return}
-  $('dlg').close();ui.mode='own';render();return}
- if(d.a==='ceoOk'){const v=$('ceoI').value.trim();if(v!==CEO){$('ceoE').textContent='Código incorrecto';$('ceoI').value='';return}
-  const p=st.reqs.find(x=>x.id===d.id);if(p&&p.st==='p'){for(let i=0;i<p.d;i++){const k=addD(p.j0,i),L=lic(k);st.lic[k]={q:L.q+p.q,u:[...L.u]}}p.st='ok';p.ok=Date.now();store()}$('dlg').close();render();toast('Licencias activadas');return}
- if(d.a==='useCount'){const v=cTot();$('dlg').close();const i=$('recibido');if(i){i.value=v;calcDif()}return}
- if(d.a==='wipeOk'){st=DEF();store();ui.det=null;ui.sel=jOf(Date.now());$('dlg').close();render();toast('Demostración reiniciada');return}
- if(d.a==='close')$('dlg').close();
-});
-/* actualización en vivo entre pestañas o ventanas de este mismo navegador */
-addEventListener('storage',e=>{if(e.key!==K)return;const old=new Set(st.recs.map(r=>r.id));st=load();
- const nw=st.recs.filter(r=>!old.has(r.id)&&!r.u&&r.j===jOf(Date.now()));
- if(nw.length&&ui.mode==='own'){live=nw.sort((a,b)=>b.ts-a.ts)[0];coin()}
- const f=document.activeElement;if(f&&f.tagName==='INPUT'&&$('app').contains(f))return;render()});
-setInterval(()=>{const a=$('liveAgo');if(a&&live)a.textContent=ename(live.e)+' · '+ago(live.ts)},5000);
-function start(d){if(d&&d.mode){ui={...ui,...d,cap:d.cap||{c:null,mo:''}}}if(st.pin&&!(d&&d.mode==='own'))ui.mode='emp';if(st.pin&&d&&d.mode==='own'&&!d.ok)ui.mode='emp';render()}
-H&&H.ready?H.ready(start):start(H&&H.data||{});
+setInterval(()=>{const a=$('liveAgo');if(a&&O.live)a.textContent=O.live.emp_name+' · '+ago(O.live.ts)},5000);
+route();
 }
 </script>
 </body>
