@@ -183,10 +183,10 @@ function empView(){
  app(`${warn?`<div class="err">${esc(warn)}</div>`:''}${qn?`<div class="alert"><div><b>${qn} pendiente${qn>1?'s':''} de enviar</b>Sin señal: se enviarán solos cuando vuelva el internet.</div></div>`:''}
  <div style="font-size:18px;font-weight:700">1. ¿Qué servicio fue?</div>
  <div class="tiles">${C.map(c=>`<button class="tile" data-c="${esc(c.id)}" aria-pressed="${E.cap.c===c.id}">${IC[c.icon]||IC.gen}<span><b>${esc(c.name)}</b><span>${c.price==null?'Precio por definir':money(c.price)}</span></span></button>`).join('')}</div>
- ${sel&&!sel.needs_model?'':`<label for="modelo" style="font-size:18px;font-weight:700">2. Modelo del vehículo</label>
+ ${!(sel&&sel.needs_model)?'':`<label for="modelo" style="font-size:18px;font-weight:700">2. Modelo del vehículo</label>
  <div><input id="modelo" value="${esc(E.cap.mo)}" placeholder="Escribe el modelo" maxlength="30" autocomplete="off" style="font-size:24px;font-weight:700;min-height:58px;border-color:${E.cap.mo?'var(--g)':'var(--line)'}">
  <div class="chips">${chips.map(m=>`<button data-mo="${esc(m)}">${esc(m)}</button>`).join('')}</div></div>`}
- <button class="go" id="save" ${canSave()?'':'disabled'}>${sel&&!sel.needs_model?'2':'3'}. Guardar</button><div id="lastBox"></div>`);
+ <button class="go" id="save" ${canSave()?'':'disabled'}>${sel&&sel.needs_model?'3':'2'}. Guardar</button><div id="lastBox"></div>`);
  drawLast();
 }
 function drawLast(){
@@ -284,7 +284,8 @@ const act=()=>O.recs.filter(r=>!r.undone_at&&!r.cancelled_at);
 const sum=a=>a.reduce((s,r)=>s+(+r.price||0),0);
 const ename=id=>(O.emps.find(e=>e.id===id)||{}).name||'Empleado';
 const pend=()=>O.reqs.filter(r=>r.status==='pending');
-const empLink=c=>location.href.split('#')[0]+'#e='+c;
+const APP_URL='https://raw.githack.com/fernandoga8006-star/vieneviene/main/index.html';
+const empLink=c=>APP_URL+'#e='+c;
 function ownerHead(){
  const t=O.sel===today();
  head(`<div><h1>${esc(O.biz.name)}</h1><p>${t?'Jornada de hoy':'Jornada del '+esc(dname(O.sel))} · 11:00 am – 6:00 am</p></div>`,
@@ -418,7 +419,7 @@ function adminRender(){
  <section><h2>Exportar</h2><p class="note" style="margin-top:-2px">Todos los registros de los últimos 90 días, para Excel.</p><div class="tools"><button data-a="csv">Descargar CSV</button></div></section>`);
 }
 function dlgInviteBiz(b){
- const link=location.href.split('#')[0],msg=`Hola, aquí está tu acceso a Viene Viene Digital para ${b.name}. 1) Abre ${link} 2) Toca "Crear cuenta" con tu correo y una contraseña 3) Escribe tu código de negocio: ${b.claim_code}`;
+ const link=APP_URL,msg=`Hola, aquí está tu acceso a Viene Viene Digital para ${b.name}. 1) Abre ${link} 2) Toca "Crear cuenta" con tu correo y una contraseña 3) Escribe tu código de negocio: ${b.claim_code}`;
  $('dlgB').innerHTML=`<h2>Acceso para el dueño</h2><p>Negocio: <b>${esc(b.name)}</b></p><p class="code">${esc(b.claim_code)}</p><p class="note" style="font-size:15px">El dueño abre la app, crea su cuenta y escribe este código. Solo sirve una vez.</p>
  <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><textarea readonly onclick="this.select()" style="width:100%;min-height:90px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid #cfd8d2">${esc(msg)}</textarea><button data-a="close">Cerrar</button></div>`;
  if(!$('dlg').open)$('dlg').showModal();
