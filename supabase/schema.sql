@@ -415,6 +415,18 @@ begin
   perform log('admin', p_biz, 'soporte', '{}'::jsonb);
 end $$;
 
+create or replace function public.admin_delete_biz(p_biz uuid) returns void
+language plpgsql security definer set search_path=public as $$
+declare n text; st text;
+begin
+  if not is_admin() then raise exception 'Solo C.E.O_DATA'; end if;
+  select name, status into n, st from businesses where id = p_biz;
+  if n is null then raise exception 'Ese negocio ya no existe'; end if;
+  if st <> 'suspended' then raise exception 'Primero suspende el negocio'; end if;
+  delete from businesses where id = p_biz;
+  perform log('admin', null, 'biz_delete', jsonb_build_object('name', n, 'id', p_biz));
+end $$;
+
 create or replace function public.req_admin() returns void
 language plpgsql stable security definer set search_path=public as $$
 begin
@@ -494,7 +506,7 @@ grant execute on function public.is_admin(), public.my_biz(), public.can_read(uu
   public.owner_cat_save(uuid,text,numeric,boolean,boolean), public.owner_rename(text), public.owner_request(int,int,text),
   public.owner_cancel(uuid,text), public.owner_settle(date,uuid,numeric), public.biz_days(uuid),
   public.admin_create_biz(text), public.admin_overview(), public.admin_decide(uuid,boolean,text),
-  public.admin_grant(uuid,int,int,text), public.admin_set(uuid,text,boolean), public.admin_act(uuid) to authenticated;
+  public.admin_grant(uuid,int,int,text), public.admin_set(uuid,text,boolean), public.admin_act(uuid), public.admin_delete_biz(uuid) to authenticated;
 
 -- ---------- tiempo real ----------
 do $$ begin
