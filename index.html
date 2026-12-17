@@ -381,7 +381,7 @@ function dlgLink(e,isNew){
  const link=empLink(e.invite_code),msg=`Hola ${e.name}, este es tu acceso a Viene Viene Digital de ${O.biz.name}. Ábrelo en tu celular y crea tu PIN: ${link}`;
  $('dlgB').innerHTML=`<h2>${isNew?'Listo: ':''}Enlace de ${esc(e.name)}</h2><p class="note" style="font-size:16px">Mándaselo por WhatsApp. Lo abre en su celular, crea su PIN de 4 números y solo verá la pantalla de captura.</p>
  <p style="word-break:break-all;background:var(--chip);border-radius:12px;padding:10px;font-size:14px">${esc(link)}</p>
- <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><button class="dan" data-reset="${esc(e.id)}">Enlace nuevo (el anterior deja de servir)</button><button data-a="close">Cerrar</button></div>`;
+ <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><textarea readonly onclick="this.select()" style="width:100%;min-height:90px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid #cfd8d2">${esc(msg)}</textarea><button class="dan" data-reset="${esc(e.id)}">Enlace nuevo (el anterior deja de servir)</button><button data-a="close">Cerrar</button></div>`;
  if(!$('dlg').open)$('dlg').showModal();
 }
 
@@ -420,7 +420,7 @@ function adminRender(){
 function dlgInviteBiz(b){
  const link=location.href.split('#')[0],msg=`Hola, aquí está tu acceso a Viene Viene Digital para ${b.name}. 1) Abre ${link} 2) Toca "Crear cuenta" con tu correo y una contraseña 3) Escribe tu código de negocio: ${b.claim_code}`;
  $('dlgB').innerHTML=`<h2>Acceso para el dueño</h2><p>Negocio: <b>${esc(b.name)}</b></p><p class="code">${esc(b.claim_code)}</p><p class="note" style="font-size:15px">El dueño abre la app, crea su cuenta y escribe este código. Solo sirve una vez.</p>
- <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><button data-a="close">Cerrar</button></div>`;
+ <div class="tools" style="flex-direction:column"><a class="btn wa" style="min-height:52px;font-size:18px" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar por WhatsApp</a><button data-copy="${esc(msg)}">Copiar mensaje</button><textarea readonly onclick="this.select()" style="width:100%;min-height:90px;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid #cfd8d2">${esc(msg)}</textarea><button data-a="close">Cerrar</button></div>`;
  if(!$('dlg').open)$('dlg').showModal();
 }
 
@@ -445,7 +445,8 @@ if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&MODE!=='emp')loginVie
 
 /* ================= eventos ================= */
 async function run(fn,ok){try{const r=await fn();if(ok)toast(ok);return r}catch(e){toast(emsg(e),1);throw e}}
-async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('No se pudo copiar',1)}}
+function copyOld(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';(document.querySelector('dialog[open]')||document.body).appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();return k}
+async function copy(t,ok,btn){let k=false;try{await navigator.clipboard.writeText(t);k=true}catch(e){k=copyOld(t)}if(btn){const o=btn.textContent;btn.textContent=k?'¡Copiado! Ya puedes pegarlo':'No se pudo, mantén presionado el texto de abajo';setTimeout(()=>btn.textContent=o,2500)}toast(k?ok:'No se pudo copiar',!k)}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  try{
@@ -463,7 +464,7 @@ document.addEventListener('click',async e=>{
  if(d.te){await run(()=>rpc('owner_emp_set',{p_emp:d.te,p_active:d.v==='1'}),d.v==='1'?'Reactivado':'Desactivado: ya no puede capturar');O.emps=await q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',O.biz.id).order('created_at'));ownerRender();return}
  if(d.link){dlgLink(O.emps.find(x=>x.id===d.link));return}
  if(d.reset){const c=await run(()=>rpc('owner_emp_reset',{p_emp:d.reset}),'Enlace nuevo creado');O.emps=await q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',O.biz.id).order('created_at'));dlgLink(O.emps.find(x=>x.id===d.reset),true);return}
- if(d.copy){copy(d.copy,'Mensaje copiado');return}
+ if(d.copy){copy(d.copy,'Mensaje copiado',b);return}
  if(d.cx){const r=O.recs.find(x=>x.id===d.cx);$('dlgB').innerHTML=`<h2>¿Cancelar este registro?</h2><p>${esc(r.cat_name)}${r.model?' '+esc(r.model):''} · ${hm(r.ts)} · ${money(r.price)}</p><p class="note">No se borra: queda marcado como cancelado, con el motivo, y deja de sumar.</p>
   <div class="opts" style="grid-template-columns:1fr">${['Capturado dos veces','Tipo de vehículo equivocado','No se realizó el servicio'].map((w,i)=>`<button data-why="${w}" aria-pressed="${i===0}">${w}</button>`).join('')}</div>
   <div class="tools"><button data-a="close">No, dejarlo</button><button class="dan" data-cxok="${esc(r.id)}">Sí, cancelar</button></div>`;$('dlg').showModal();return}
