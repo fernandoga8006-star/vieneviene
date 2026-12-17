@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Viene Viene Digital</title>
-<meta name="claude:search" content="App para negocios de viene-viene y cuidacoches: el empleado toca el tipo de vehículo, escribe el modelo y guarda; el dueño ve en vivo el total de la jornada, lo que generó cada empleado y cada registro, con sonido de monedas por servicio y caja registradora al recibir el dinero. Incluye licencias diarias por empleado, catálogo de precios editable, alta de empleados con código de invitación, cancelación de registros con motivo, corte por empleado contando billetes e histórico por jornada. Botones grandes en verde, pensada para el celular, como un punto de venta.">
+<meta name="claude:search" content="App para negocios de viene-viene y cuidacoches: el empleado toca el tipo de vehículo, escribe el modelo y guarda; el dueño ve en vivo el total de la jornada, lo que generó cada empleado y cada registro, con sonido de monedas por servicio y caja registradora al recibir el dinero. Incluye licencias diarias por empleado, catálogo de precios editable, alta de empleados por nombre con PIN del dueño, cancelación de registros con motivo, corte por empleado contando billetes e histórico por jornada. Botones grandes en verde, pensada para el celular, como un punto de venta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -262,15 +262,15 @@ function dlgCat(id){
 function vEq(){
  const j=jOf(Date.now()),L=lic(j);
  return `<section><h2>Agregar empleado</h2><div class="dayrow"><input id="newE" placeholder="Nombre o apodo" maxlength="24" aria-label="Nombre o apodo del empleado"><button class="pri" data-a="addE">Agregar</button></div>
- <p class="note">No tiene costo registrar empleados. La licencia de ${money(PRICE)} se ocupa el día que trabajan.</p></section>
- <section><h2>Empleados</h2>${st.emps.length?st.emps.map(e=>`<div class="row"><span><b style="font-size:18px;color:${e.on?'var(--ink)':'var(--soft)'}">${esc(e.n)}</b><span class="sub">${e.on?(L.u.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy')+' · código '+esc(e.code):'Desactivado · su historial se conserva'}</span></span><span style="display:flex;gap:6px">${e.on?`<button data-inv="${esc(e.id)}">Invitar</button><button class="dan" data-te="${esc(e.id)}">Desactivar</button>`:`<button data-te="${esc(e.id)}">Reactivar</button>`}</span></div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}</section>`;
+ <p class="note">No tiene costo registrar empleados. La licencia de ${money(PRICE)} se ocupa el día que trabajan. Para capturar, cada empleado toca su nombre en la vista Empleado de este teléfono.</p></section>
+ <section><h2>Empleados</h2>${st.emps.length?st.emps.map(e=>`<div class="row"><span><b style="font-size:18px;color:${e.on?'var(--ink)':'var(--soft)'}">${esc(e.n)}</b><span class="sub">${e.on?(L.u.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy'):'Desactivado · su historial se conserva'}</span></span><span style="display:flex;gap:6px">${e.on?`<button class="dan" data-te="${esc(e.id)}">Desactivar</button>`:`<button data-te="${esc(e.id)}">Reactivar</button>`}</span></div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}</section>`;
 }
 
 /* ---------- EMPLEADO ---------- */
 function vEmp(){
  const e=emp(me);
  if(!e||!e.on){const A_=st.emps.filter(x=>x.on);return `<section><h2>¿Quién eres?</h2>${A_.length?A_.map(x=>`<button class="lnk" data-me="${esc(x.id)}"><b style="font-size:20px">${esc(x.n)}</b><span>›</span></button>`).join(''):'<div class="empty">El dueño aún no ha registrado empleados. Cambia a la vista Dueño › Equipo.</div>'}
- <p class="note">En la versión real cada empleado entra una sola vez con su código de invitación y un PIN de 4 dígitos.</p></section>`}
+ <p class="note">Toca tu nombre para registrar tus servicios. Si no apareces, pídele al dueño que te agregue en Equipo.</p></section>`}
  const C=st.cat.filter(c=>c.on),sel=C.find(c=>c.id===ui.cap.c);
  const fr={};st.recs.forEach(r=>{if(r.mo)fr[r.mo]=(fr[r.mo]||0)+1});
  const top=Object.entries(fr).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,6);
@@ -362,7 +362,6 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.ok){const p=st.reqs.find(x=>x.id===d.ok);if(!p)return;$('dlgB').innerHTML=`<h2>Activación C.E.O_DATA</h2><p>${p.q} licencia${p.q>1?'s':''} × ${p.d} día${p.d>1?'s':''} · <b>${money(p.q*p.d*PRICE)}</b> · ${esc(p.pay)}</p><label for="ceoI">Código de C.E.O_DATA</label><input id="ceoI" type="password" inputmode="numeric" autocomplete="off" style="font-size:26px;letter-spacing:6px"><p class="note" id="ceoE">Lo escribe C.E.O_DATA al recibir tu pago.</p><div class="tools"><button data-a="close">Cancelar</button><button class="pri" data-a="ceoOk" data-id="${esc(p.id)}">Activar</button></div>`;$('dlg').showModal();$('ceoI').focus();return}
  if(d.ec){dlgCat(d.ec);return}
  if(d.te){const x=emp(d.te);x.on=!x.on;store();render();toast(x.n+(x.on?' reactivado':' desactivado'));return}
- if(d.inv){const x=emp(d.inv);copy('Te invito a Viene Viene Digital como empleado de '+st.biz+'. Abre la app y escribe tu código: '+x.code,'Invitación copiada: pégala en WhatsApp');return}
  if(d.cx){const r=st.recs.find(x=>x.id===d.cx);$('dlgB').innerHTML=`<h2>¿Cancelar este registro?</h2><p>${esc(r.cn)}${r.mo?' '+esc(r.mo):''} · ${hm(r.ts)} · ${money(r.p)}</p><p class="note">No se borra: queda marcado como cancelado, con el motivo, y deja de sumar.</p>
   <div class="opts" style="grid-template-columns:1fr">${['Capturado dos veces','Tipo de vehículo equivocado','No se realizó el servicio'].map((w,i)=>`<button data-why="${w}" aria-pressed="${i===0}">${w}</button>`).join('')}</div>
   <div class="tools"><button data-a="close">No, dejarlo</button><button class="dan" data-cxok="${esc(r.id)}">Sí, cancelar</button></div>`;$('dlg').showModal();return}
