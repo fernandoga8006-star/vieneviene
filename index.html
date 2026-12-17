@@ -178,13 +178,13 @@ function empView(){
  const s=E.s,qn=Q.get().length;
  head(`<div><h1>Hola, ${esc(s.name)}</h1><p>${esc(s.biz)} · ${s.open?'jornada abierta hasta las 6:00 am':'fuera de horario, abre 11:00 am'}</p></div>`,
   `<button class="hb" data-a="empOut" aria-label="Salir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>`);
- const C=s.catalog,sel=C.find(c=>c.id===E.cap.c),chips=(s.models&&s.models.length?s.models:['Versa','Jetta','Aveo','Frontier','Italika','Tsuru']).slice(0,6);
+ const C=s.catalog,sel=C.find(c=>c.id===E.cap.c),chips=(s.models||[]).slice(0,6);
  const warn=s.status!=='active'?'Servicio suspendido. Habla con el dueño.':!s.active?'Tu acceso está desactivado. Habla con el dueño.':!s.open?'Fuera de horario: la jornada es de 11:00 am a 6:00 am.':!s.license?'Sin licencia para hoy. Avisa al dueño.':'';
  app(`${warn?`<div class="err">${esc(warn)}</div>`:''}${qn?`<div class="alert"><div><b>${qn} pendiente${qn>1?'s':''} de enviar</b>Sin señal: se enviarán solos cuando vuelva el internet.</div></div>`:''}
  <div style="font-size:18px;font-weight:700">1. ¿Qué servicio fue?</div>
  <div class="tiles">${C.map(c=>`<button class="tile" data-c="${esc(c.id)}" aria-pressed="${E.cap.c===c.id}">${IC[c.icon]||IC.gen}<span><b>${esc(c.name)}</b><span>${c.price==null?'Precio por definir':money(c.price)}</span></span></button>`).join('')}</div>
  ${sel&&!sel.needs_model?'':`<label for="modelo" style="font-size:18px;font-weight:700">2. Modelo del vehículo</label>
- <div><input id="modelo" value="${esc(E.cap.mo)}" placeholder="Versa, Jetta, Frontier…" maxlength="30" autocomplete="off" style="font-size:24px;font-weight:700;min-height:58px;border-color:${E.cap.mo?'var(--g)':'var(--line)'}">
+ <div><input id="modelo" value="${esc(E.cap.mo)}" placeholder="Escribe el modelo" maxlength="30" autocomplete="off" style="font-size:24px;font-weight:700;min-height:58px;border-color:${E.cap.mo?'var(--g)':'var(--line)'}">
  <div class="chips">${chips.map(m=>`<button data-mo="${esc(m)}">${esc(m)}</button>`).join('')}</div></div>`}
  <button class="go" id="save" ${canSave()?'':'disabled'}>${sel&&!sel.needs_model?'2':'3'}. Guardar</button><div id="lastBox"></div>`);
  drawLast();
@@ -362,7 +362,7 @@ function vCat(){
  ${O.adm?'':`<section><h2>Nombre del negocio</h2><div class="dayrow"><input id="bizN" value="${esc(O.biz.name)}" aria-label="Nombre del negocio" maxlength="40"><button data-a="biz">Guardar</button></div></section>`}`;
 }
 function dlgCat(id){
- const c=O.cat.find(x=>x.id===id)||{id:'',name:'',price:'',needs_model:true,active:true};
+ const c=O.cat.find(x=>x.id===id)||{id:'',name:'',price:'',needs_model:false,active:true};
  $('dlgB').innerHTML=`<h2>${c.id?'Editar servicio':'Nuevo servicio'}</h2>
  <label class="f" for="cN">Nombre</label><input id="cN" value="${esc(c.name)}" maxlength="30">
  <label class="f" for="cP">Precio</label><input id="cP" type="number" inputmode="decimal" min="0" value="${c.price==null?'':c.price}">

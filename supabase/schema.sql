@@ -408,8 +408,8 @@ begin
   perform req_admin();
   insert into businesses(name, claim_code) values (trim(p_name), c) returning id into b;
   insert into catalog(biz_id, name, price, needs_model, icon, sort) values
-    (b,'Motocicleta',20,true,'moto',1),(b,'Automóvil',50,true,'auto',2),
-    (b,'Camioneta',70,true,'cam',3),(b,'Carga',null,false,'carga',4);
+    (b,'Motocicleta',20,false,'moto',1),(b,'Automóvil',50,false,'auto',2),
+    (b,'Camioneta',70,false,'cam',3),(b,'Carga',null,false,'carga',4);
   perform log('admin', b, 'biz_create', json_build_object('name', p_name)::jsonb);
   return c;
 end $$;
