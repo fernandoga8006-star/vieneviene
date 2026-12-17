@@ -252,7 +252,7 @@ async function ownerStart(bizId,adm){
 }
 async function loadBiz(id){
  const[b,c,e,r]=await Promise.all([q(sb.from('businesses').select('*').eq('id',id).single()),q(sb.from('catalog').select('*').eq('biz_id',id).order('sort')),q(sb.from('employees').select('id,name,active,invite_code,created_at').eq('biz_id',id).order('created_at')),q(sb.from('requests').select('*').eq('biz_id',id).order('created_at',{ascending:false}).limit(60))]);
- O.biz=b;O.cat=c;O.emps=e;O.reqs=r;if(O.adm)$('viewas').innerHTML=`Viendo como C.E.O_DATA: ${esc(b.name)} · <button data-a="admBack" style="min-height:32px;background:#13261a;color:#fff">Volver al panel</button>`;
+ O.biz=b;O.cat=c;O.emps=e;O.reqs=r;if(O.adm)$('viewas').innerHTML=`Modo soporte C.E.O_DATA: ${esc(b.name)} · <button data-a="admBack" style="min-height:32px;background:#13261a;color:#fff">Volver al panel</button>`;
  await loadDay();
 }
 async function loadDay(){
@@ -317,7 +317,7 @@ function vTab(){
   <div class="tools"><button data-a="copy">Copiar resumen de la jornada</button></div></section>`;
 }
 function vDet(){
- const id=O.det,all=O.recs.filter(r=>r.emp_id===id&&!r.undone_at),R=all.filter(r=>!r.cancelled_at),tot=sum(R),l=O.setl.find(s=>s.emp_id===id),ro=O.adm;
+ const id=O.det,all=O.recs.filter(r=>r.emp_id===id&&!r.undone_at),R=all.filter(r=>!r.cancelled_at),tot=sum(R),l=O.setl.find(s=>s.emp_id===id),ro=false;
  const byC={};R.forEach(r=>{(byC[r.cat_name]=byC[r.cat_name]||{n:r.cat_name,q:0,m:0});byC[r.cat_name].q++;byC[r.cat_name].m+=+r.price});
  const show=all.slice(0,O.all?all.length:10);
  return `<button data-a="back" style="justify-self:start">‹ Equipo completo</button>
@@ -356,10 +356,10 @@ function vLic(){
  ${O.adm?'':`<section><h2>Mi cuenta</h2><div class="tools"><button data-a="logout">Cerrar sesión</button></div></section>`}`;
 }
 function vCat(){
- return `<section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Servicios y precios</h2>${O.adm?'':'<button class="pri" data-a="newC">+ Nuevo</button>'}</div>
- ${O.cat.map(c=>`<div class="row"><span style="display:flex;align-items:center;gap:12px;color:var(--g)">${IC[c.icon]||IC.gen}<span><b style="font-size:18px;color:${c.active?'var(--ink)':'var(--soft)'}">${esc(c.name)}</b><span class="sub">${c.active?(c.needs_model?'Pide modelo':'Sin modelo'):'Desactivado'}</span></span></span><span style="display:flex;align-items:center;gap:8px"><b style="font-size:19px;${c.price==null?'color:var(--red)':''}">${c.price==null?'Sin precio':money(c.price)}</b>${O.adm?'':`<button data-ec="${esc(c.id)}">Editar</button>`}</span></div>`).join('')}
+ return `<section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Servicios y precios</h2><button class="pri" data-a="newC">+ Nuevo</button></div>
+ ${O.cat.map(c=>`<div class="row"><span style="display:flex;align-items:center;gap:12px;color:var(--g)">${IC[c.icon]||IC.gen}<span><b style="font-size:18px;color:${c.active?'var(--ink)':'var(--soft)'}">${esc(c.name)}</b><span class="sub">${c.active?(c.needs_model?'Pide modelo':'Sin modelo'):'Desactivado'}</span></span></span><span style="display:flex;align-items:center;gap:8px"><b style="font-size:19px;${c.price==null?'color:var(--red)':''}">${c.price==null?'Sin precio':money(c.price)}</b><button data-ec="${esc(c.id)}">Editar</button></span></div>`).join('')}
  <p class="note">Cambiar un precio no altera lo ya registrado: cada servicio guarda el precio del momento en que se capturó.${O.cat.some(c=>c.active&&c.price==null)?' <b style="color:var(--red)">Define el precio de los servicios marcados “Sin precio”: mientras no lo tengan se registran en $0.</b>':''}</p></section>
- ${O.adm?'':`<section><h2>Nombre del negocio</h2><div class="dayrow"><input id="bizN" value="${esc(O.biz.name)}" aria-label="Nombre del negocio" maxlength="40"><button data-a="biz">Guardar</button></div></section>`}`;
+ ${`<section><h2>Nombre del negocio</h2><div class="dayrow"><input id="bizN" value="${esc(O.biz.name)}" aria-label="Nombre del negocio" maxlength="40"><button data-a="biz">Guardar</button></div></section>`}`;
 }
 function dlgCat(id){
  const c=O.cat.find(x=>x.id===id)||{id:'',name:'',price:'',needs_model:false,active:true};
@@ -372,10 +372,10 @@ function dlgCat(id){
 }
 function vEq(){
  const t=today(),usedT=O.sel===t?O.use.map(u=>u.emp_id):[];
- return `${O.adm?'':`<section><h2>Agregar empleado</h2><div class="dayrow"><input id="newE" placeholder="Nombre o apodo" maxlength="24" aria-label="Nombre o apodo del empleado"><button class="pri" data-a="addE">Agregar</button></div>
+ return `${`<section><h2>Agregar empleado</h2><div class="dayrow"><input id="newE" placeholder="Nombre o apodo" maxlength="24" aria-label="Nombre o apodo del empleado"><button class="pri" data-a="addE">Agregar</button></div>
  <p class="note">Al agregarlo te damos su enlace para mandárselo por WhatsApp. Lo abre en su celular, crea su PIN y solo ve la pantalla para capturar. Registrar empleados no cuesta: la licencia de ${money(PRICE)} se ocupa el día que trabajan.</p></section>`}
- <section><h2>Empleados</h2>${O.emps.length?O.emps.map(e=>`<div class="row" style="flex-wrap:wrap"><span><b style="font-size:18px;color:${e.active?'var(--ink)':'var(--soft)'}">${esc(e.name)}</b><span class="sub">${e.active?(usedT.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy'):'Desactivado · su historial se conserva'}</span></span>${O.adm?'':`<span style="display:flex;gap:6px;flex-wrap:wrap">${e.active?`<button class="wa" data-link="${esc(e.id)}">Enviar enlace</button><button class="dan" data-te="${esc(e.id)}" data-v="0">Desactivar</button>`:`<button data-te="${esc(e.id)}" data-v="1">Reactivar</button>`}</span>`}</div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}
- ${O.adm?'':'<p class="note">¿Perdió su celular o su PIN? Toca Enviar enlace › Enlace nuevo: el anterior deja de funcionar.</p>'}</section>`;
+ <section><h2>Empleados</h2>${O.emps.length?O.emps.map(e=>`<div class="row" style="flex-wrap:wrap"><span><b style="font-size:18px;color:${e.active?'var(--ink)':'var(--soft)'}">${esc(e.name)}</b><span class="sub">${e.active?(usedT.includes(e.id)?'<span class="pill">Con licencia hoy</span>':'Sin licencia hoy'):'Desactivado · su historial se conserva'}</span></span>${`<span style="display:flex;gap:6px;flex-wrap:wrap">${e.active?`<button class="wa" data-link="${esc(e.id)}">Enviar enlace</button><button class="dan" data-te="${esc(e.id)}" data-v="0">Desactivar</button>`:`<button data-te="${esc(e.id)}" data-v="1">Reactivar</button>`}</span>`}</div>`).join(''):'<div class="empty">Aún no tienes empleados</div>'}
+ ${'<p class="note">¿Perdió su celular o su PIN? Toca Enviar enlace › Enlace nuevo: el anterior deja de funcionar.</p>'}</section>`;
 }
 function dlgLink(e,isNew){
  const link=empLink(e.invite_code),msg=`Hola ${e.name}, este es tu acceso a Viene Viene Digital de ${O.biz.name}. Ábrelo en tu celular y crea tu PIN: ${link}`;
@@ -413,7 +413,7 @@ function adminRender(){
  <section><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">Clientes</h2><button class="pri" data-a="newBiz">+ Nuevo negocio</button></div>
  ${L.length?L.map(b=>`<div class="card" style="margin-top:10px"><div class="row" style="border:0;padding:0"><span><b style="font-size:19px">${esc(b.name)}</b><span class="sub">${b.owner_email?esc(b.owner_email):'Sin dueño aún · código <b>'+esc(b.claim_code)+'</b>'}</span></span><span class="pill${b.status==='active'?'':' r'}">${b.status==='active'?'Activo':'Suspendido'}</span></div>
   <div class="stats" style="margin-top:8px"><div><span>Licencias hoy</span><b>${b.lic_used}/${b.lic_qty}</b></div><div><span>Servicios hoy</span><b>${b.recs}</b></div><div><span>Registrado hoy</span><b style="font-size:20px">${money(b.total)}</b></div></div>
-  <div class="tools"><button data-view="${esc(b.id)}">Ver tablero</button><button class="pri" data-grant="${esc(b.id)}">Dar licencias</button>${b.claim_code?`<button class="wa" data-inviteb="${esc(b.id)}">Mandar acceso al dueño</button>`:''}<button class="${b.status==='active'?'dan':'pri'}" data-st="${esc(b.id)}" data-v="${b.status==='active'?'suspended':'active'}">${b.status==='active'?'Suspender':'Reactivar'}</button></div>
+  <div class="tools"><button data-view="${esc(b.id)}">Entrar a dar soporte</button><button class="pri" data-grant="${esc(b.id)}">Dar licencias</button>${b.claim_code?`<button class="wa" data-inviteb="${esc(b.id)}">Mandar acceso al dueño</button>`:''}<button class="${b.status==='active'?'dan':'pri'}" data-st="${esc(b.id)}" data-v="${b.status==='active'?'suspended':'active'}">${b.status==='active'?'Suspender':'Reactivar'}</button></div>
   <label class="ck"><input type="checkbox" data-anyh="${esc(b.id)}" ${b.any_hours?'checked':''}>Permitir capturar fuera de 11:00 am – 6:00 am</label></div>`).join(''):'<div class="empty">Aún no tienes clientes. Toca “Nuevo negocio”.</div>'}</section>
  <section><h2>Exportar</h2><p class="note" style="margin-top:-2px">Todos los registros de los últimos 90 días, para Excel.</p><div class="tools"><button data-a="csv">Descargar CSV</button></div></section>`);
 }
@@ -472,7 +472,7 @@ document.addEventListener('click',async e=>{
  if(d.cxok){const w=$('dlgB').querySelector('[data-why][aria-pressed=true]');await run(()=>rpc('owner_cancel',{p_rec:d.cxok,p_reason:w?w.dataset.why:'Sin motivo'}),'Registro cancelado');$('dlg').close();await loadDay();ownerRender();return}
  if(d.ap){await run(()=>rpc('admin_decide',{p_req:d.ap,p_ok:true,p_pay:d.pay}),'Licencias activadas');register();await adminLoad();adminRender();return}
  if(d.rj){await run(()=>rpc('admin_decide',{p_req:d.rj,p_ok:false,p_pay:null}),'Solicitud rechazada');await adminLoad();adminRender();return}
- if(d.view){await ownerStart(d.view,true);return}
+ if(d.view){try{await rpc('admin_act',{p_biz:d.view})}catch(e){toast(emsg(e),1);return}await ownerStart(d.view,true);return}
  if(d.st){await run(()=>rpc('admin_set',{p_biz:d.st,p_status:d.v,p_any_hours:null}),d.v==='active'?'Negocio reactivado':'Negocio suspendido: acceso bloqueado');await adminLoad();adminRender();return}
  if(d.inviteb){dlgInviteBiz(AD.list.find(x=>x.id===d.inviteb));return}
  if(d.grant){const bz=AD.list.find(x=>x.id===d.grant);$('dlgB').innerHTML=`<h2>Dar licencias</h2><p><b>${esc(bz.name)}</b> · desde hoy</p><label class="f" for="gq">Empleados</label><input id="gq" type="number" inputmode="numeric" min="1" value="1"><label class="f" for="gd">Días</label><input id="gd" type="number" inputmode="numeric" min="1" value="1">
@@ -490,7 +490,7 @@ document.addEventListener('click',async e=>{
   case 'signup':doAuth(true);break;
   case 'claimBiz':{const c=$('bc').value.trim();if(!c)break;try{await rpc('owner_claim',{p_code:c});toast('Negocio activado');route()}catch(x){toast(emsg(x),1)}break}
   case 'logout':if(O.ch)sb.removeChannel(O.ch);if(AD.ch)sb.removeChannel(AD.ch);await sb.auth.signOut();loginView();break;
-  case 'admBack':if(O.ch)sb.removeChannel(O.ch);O.ch=null;adminStart();break;
+  case 'admBack':if(O.ch)sb.removeChannel(O.ch);O.ch=null;try{await rpc('admin_act',{p_biz:null})}catch(e){}adminStart();break;
   case 'snd':SND=!SND;ls.set('vvd-snd',SND?'1':'0');ownerHead();if(SND)coin();toast(SND?'Sonido activado':'Sonido apagado');break;
   case 'hoy':O.sel=today();await loadDay();ownerRender();break;
   case 'back':O.det=null;O.all=false;ownerRender();break;

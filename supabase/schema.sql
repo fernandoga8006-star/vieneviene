@@ -114,9 +114,19 @@ language sql stable security definer set search_path=public as $$
   select exists(select 1 from admins where user_id = auth.uid())
 $$;
 
+-- negocio que C.E.O_DATA está atendiendo en modo soporte
+create table if not exists public.admin_acting(
+  user_id uuid primary key references auth.users on delete cascade,
+  biz_id uuid references public.businesses on delete cascade
+);
+alter table public.admin_acting enable row level security;
+
 create or replace function public.my_biz() returns uuid
 language sql stable security definer set search_path=public as $$
-  select id from businesses where owner_id = auth.uid() and status = 'active' limit 1
+  select coalesce(
+    (select id from businesses where owner_id = auth.uid() and status = 'active' limit 1),
+    (select a.biz_id from admin_acting a join admins d on d.user_id = a.user_id where a.user_id = auth.uid())
+  )
 $$;
 
 create or replace function public.can_read(p_biz uuid) returns boolean
@@ -395,6 +405,16 @@ begin
 end $$;
 
 -- ---------- C.E.O_DATA ----------
+create or replace function public.admin_act(p_biz uuid) returns void
+language plpgsql security definer set search_path=public as $$
+begin
+  if not is_admin() then raise exception 'Solo C.E.O_DATA'; end if;
+  if p_biz is null then delete from admin_acting where user_id = auth.uid(); return; end if;
+  insert into admin_acting(user_id, biz_id) values (auth.uid(), p_biz)
+    on conflict (user_id) do update set biz_id = excluded.biz_id;
+  perform log('admin', p_biz, 'soporte', '{}'::jsonb);
+end $$;
+
 create or replace function public.req_admin() returns void
 language plpgsql stable security definer set search_path=public as $$
 begin
@@ -474,7 +494,7 @@ grant execute on function public.is_admin(), public.my_biz(), public.can_read(uu
   public.owner_cat_save(uuid,text,numeric,boolean,boolean), public.owner_rename(text), public.owner_request(int,int,text),
   public.owner_cancel(uuid,text), public.owner_settle(date,uuid,numeric), public.biz_days(uuid),
   public.admin_create_biz(text), public.admin_overview(), public.admin_decide(uuid,boolean,text),
-  public.admin_grant(uuid,int,int,text), public.admin_set(uuid,text,boolean) to authenticated;
+  public.admin_grant(uuid,int,int,text), public.admin_set(uuid,text,boolean), public.admin_act(uuid) to authenticated;
 
 -- ---------- tiempo real ----------
 do $$ begin
